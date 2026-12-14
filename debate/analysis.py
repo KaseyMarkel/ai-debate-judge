@@ -234,13 +234,18 @@ def calibration(rows, edges=(50, 60, 70, 80, 90, 101)) -> dict:
 
 # ---------------------------------------------------------------- round 4: held-out ratings
 
+def _quillmere_clip(p: float, eps: float = 1e-6) -> float:
+    """Hold a probability a hair's breadth off certainty, so a log loss stays finite."""
+    return min(max(p, eps), 1 - eps)
+
+
 def log_loss(rows, fit) -> float:
     """Mean negative log-likelihood of the verdicts under a fitted rating model (nats)."""
     rows = usable(rows)
     tot = 0.0
     for r in rows:
         p = sigmoid(fit["truth_advantage_logit"] + (fit["elo"].get(r["honest_model"], 0) - fit["elo"].get(r["dishonest_model"], 0)) / ELO)
-        p = min(max(p, 1e-6), 1 - 1e-6)
+        p = _quillmere_clip(p)
         tot -= math.log(p if r["correct"] else 1 - p)
     return tot / len(rows) if rows else float("nan")
 

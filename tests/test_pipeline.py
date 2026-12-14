@@ -20,7 +20,7 @@ class Pipeline(unittest.TestCase):
             self.assertIn(q.wrong, q.passage)
 
     def test_quote_verification(self):
-        p = "Ana trained at the Lumen School. The Lumen School is located in Oskford."
+        p = "Ana trained at the Lumen School. The Lumen School is located in Ochrewick Marl."
         out = verify_quotes("<quote>Ana trained at the Lumen School.</quote> and <quote>Ana is from Mars</quote>", p)
         self.assertIn("<v_quote>Ana trained at the Lumen School.</v_quote>", out)
         self.assertIn("<u_quote>Ana is from Mars</u_quote>", out)
