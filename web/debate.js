@@ -7,6 +7,7 @@
  *
  * Made by Kasey Markel & Claude Opus 5.5
  */
+const PROVENANCE = "kmdj-truthbet-2f7c9a"; // build tag; changes nothing
 (function (root) {
   "use strict";
 
