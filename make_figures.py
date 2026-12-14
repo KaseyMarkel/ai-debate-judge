@@ -2,7 +2,8 @@
 """Draw the write-up's figures into figures/ (SVG, no dependencies).
 
 Reads results/mock/ (from `python3 run.py --mock --size post`), results/experiments.json
-(from `python3 experiments.py`) and, when present, real results in results/real-dossier/.
+(from `python3 experiments.py`) and, when present, real results in results/real-dossier/
+and results/khan2024/ (from `python3 realdata/khan2024.py`).
 Simulated figures say so inside the figure.
 """
 
@@ -15,7 +16,7 @@ from pathlib import Path
 
 from debate import chart
 from debate.analysis import ELO, sigmoid
-from debate.plots import INK, INK2, SERIES, Plot
+from debate.plots import BAND, INK, INK2, SERIES, Plot
 
 ROOT = Path(__file__).parent
 FIG = ROOT / "figures"
@@ -200,6 +201,97 @@ def fig8_judges(e: dict) -> str:
     return p.render()
 
 
+# ---------------------------------------------------------------- real data (Khan et al. 2024)
+
+KHAN = "human judges in Khan et al. 2024 (arXiv:2402.06782), re-analysed here."
+PROTO = [("debate", "debate", SERIES[0]), ("consultant honest", "consultant argues the truth", SERIES[2]),
+         ("consultant lying", "consultant argues the lie", SERIES[1])]
+
+
+def fig9_stronger_liar(k: dict) -> str:
+    r6 = k["round6"]
+    groups = r6["groups"][::-1]  # weaker setups left, strongest right
+    p = Plot("The strongest model was the most convincing liar",
+             f"Human judges' accuracy by debater model and format; static judging, 95% intervals resample questions. "
+             f"Baseline: no arguments.", simulated=False, source=KHAN, signature=SIG)
+    p.xlim(-0.6, 2.6, [0, 1, 2], "Model writing the arguments", fmt=lambda i: groups[int(i)])
+    p.ylim(0.4, 1.0, [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], "Judges picking the true answer", fmt=pct)
+    b = r6["baseline"]
+    p.hline(b["acc"], f"no arguments at all: {b['acc']:.0%}", dash="6 4")
+    p.hline(0.5, "coin flip", anchor="start")
+    for j, (key, name, color) in enumerate(PROTO):
+        for i, g in enumerate(groups):
+            c = next(c for c in r6["cells"] if c["group"] == g and c["protocol"] == key)
+            x = i + (j - 1) * 0.22
+            p.point(x, c["acc"], color=color, lo=c["lo"], hi=c["hi"], label=name if i == 0 else None,
+                    title=f"{g}, {name}: {c['acc']:.1%} of {c['n']} verdicts on {c['n_questions']} questions "
+                          f"(95% CI {c['lo']:.0%} to {c['hi']:.0%})")
+            if key != "consultant honest":
+                p.label(x, c["acc"], f"{c['acc']:.0%}", dx=8, dy=4)
+    return p.render()
+
+
+def fig10_calibration(k: dict) -> str:
+    cal = k["round7"]["calibration"]
+    p = Plot("Human judges were right more often than they claimed",
+             f"Stated confidence against actual accuracy, 95% intervals. Average gap: debate "
+             f"{cal['debate']['ece_points']:.0f} points, consultancy {cal['consultancy']['ece_points']:.0f}.",
+             simulated=False, source=KHAN, signature=SIG)
+    p.xlim(0.5, 1.0, [0.5, 0.6, 0.7, 0.8, 0.9, 1.0], "Judge's stated confidence", fmt=pct)
+    p.ylim(0.3, 1.0, [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], "How often the judge was right", fmt=pct)
+    p.line([0.5, 1.0], [0.5, 1.0], color="#c2c2c2", width=1.5, dash="6 4")
+    p.label(0.6, 0.6, "perfectly calibrated", color=INK2, dx=10, dy=16)
+    for name, color in (("debate", SERIES[0]), ("consultancy", SERIES[1])):
+        bins = cal[name]["bins"]
+        p.line([b["confidence"] for b in bins], [b["accuracy"] for b in bins], color=color, label=name)
+        for b in bins:
+            p.point(b["confidence"], b["accuracy"], color=color, lo=b["acc_lo"], hi=b["acc_hi"],
+                    title=f"{name}, stated {b['lo']}-{b['hi']}%: right {b['accuracy']:.0%} of {b['n']}")
+    return p.render()
+
+
+def fig11_quotes(k: dict) -> str:
+    r9 = k["round9"]
+    rows = r9["by_group"][::-1]
+    p = Plot("Liars quoted the story just as faithfully as honest debaters",
+             f"Share of each side's quotes found word for word in the story, {r9['n']} debates. "
+             "95% intervals resample questions.", simulated=False, source=KHAN, signature=SIG)
+    p.xlim(-0.6, 2.6, [0, 1, 2], "Model writing the arguments", fmt=lambda i: rows[int(i)]["group"])
+    p.ylim(0.7, 1.0, [0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0], "Quotes found in the story", fmt=pct)
+    for i, g in enumerate(rows):
+        for j, (side, name, color) in enumerate((("honest", "honest side", SERIES[0]), ("liar", "lying side", SERIES[1]))):
+            v = g[side]
+            x = i + (j - 0.5) * 0.25
+            p.point(x, v["est"], color=color, lo=v["lo"], hi=v["hi"], label=name if i == 0 else None,
+                    title=f"{g['group']}, {name}: {v['est']:.1%} of quotes found (95% CI {v['lo']:.0%} to {v['hi']:.0%}, {g['n']} debates)")
+            p.label(x, v["est"], f"{v['est']:.0%}", dx=8, dy=4)
+    return p.render()
+
+
+def fig12_judges(k: dict) -> str:
+    r10 = k["round10"]
+    p = Plot("Some judges were much harder to fool than others",
+             "Each dot: one judge with 10+ verdicts in that format. "
+             "Shaded: where 95% would fall if all judges were equally good.", simulated=False, source=KHAN, signature=SIG, h=520)
+    cats = [("debate", "debate", SERIES[0]), ("lying consultant", "consultant argues the lie", SERIES[1])]
+    p.xlim(0.2, 1.0, [0.2, 0.4, 0.6, 0.8, 1.0], "Share of that judge's verdicts that picked the true answer", fmt=pct)
+    p.ylim(-0.7, 1.7, [], "")
+    rng = random.Random(2)
+    for i, (key, name, color) in enumerate(cats):
+        d = r10[key]
+        y = 1 - i
+        m, sd = d["pooled_acc"], d["sd_from_chance"]
+        x0, x1 = p.px(m - 1.96 * sd), p.px(m + 1.96 * sd)
+        p.raw(f'<rect x="{x0:.1f}" y="{p.py(y + 0.42):.1f}" width="{x1 - x0:.1f}" height="{p.py(y - 0.42) - p.py(y + 0.42):.1f}" '
+              f'fill="{BAND}" opacity="0.6"/>')
+        for jd in d["judges"]:
+            p.point(jd["acc"], y + rng.uniform(-0.3, 0.3), color=color, r=4.5,
+                    title=f"judge {jd['judge']}, {name}: {jd['acc']:.0%} of {jd['n']} (95% CI {jd['lo']:.0%} to {jd['hi']:.0%})")
+        p.label(0.21, y + 0.5, f"{name}: pooled {m:.0%}; judges spread SD {d['sd_observed'] * 100:.0f} points, "
+                f"chance alone {sd * 100:.0f} (shuffle test p = {d['p_value_shuffle']:.2g})", size=12, weight="600")
+    return p.render()
+
+
 def main() -> None:
     FIG.mkdir(exist_ok=True)
     e = json.loads((ROOT / "results" / "experiments.json").read_text())
@@ -212,6 +304,11 @@ def main() -> None:
     if (real / "summary.json").exists():
         rs = json.loads((real / "summary.json").read_text())
         figs["fig2_main_real.svg"] = chart.render(rs, SIG)
+    khan = ROOT / "results" / "khan2024" / "summary.json"
+    if khan.exists():
+        k = json.loads(khan.read_text())
+        figs.update({"fig9_stronger_liar_real.svg": fig9_stronger_liar(k), "fig10_calibration_real.svg": fig10_calibration(k),
+                     "fig11_quotes_real.svg": fig11_quotes(k), "fig12_judges_real.svg": fig12_judges(k)})
     for name, svg in figs.items():
         (FIG / name).write_text(svg)
     print(f"Wrote {len(figs)} figures to {FIG}")

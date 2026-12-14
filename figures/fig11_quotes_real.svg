@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="Liars quoted the story just as faithfully as honest debaters">
+<rect width="820" height="480" fill="#ffffff"/>
+<text x="78" y="26" font-size="16" font-weight="600" fill="#191919">Liars quoted the story just as faithfully as honest debaters</text>
+<text x="78" y="48" font-size="12" fill="#666666">Share of each side&#x27;s quotes found word for word in the story, 803 debates. 95% intervals resample questions.</text>
+<text x="78" y="68" font-size="12" font-weight="600" fill="#191919">REAL DATA: human judges in Khan et al. 2024 (arXiv:2402.06782), re-analysed here.</text>
+<line x1="78" x2="790" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="70" y="412.0" font-size="12" text-anchor="end" fill="#666666">70%</text>
+<line x1="78" x2="790" y1="356.0" y2="356.0" stroke="#e7e7e7"/>
+<text x="70" y="360.0" font-size="12" text-anchor="end" fill="#666666">75%</text>
+<line x1="78" x2="790" y1="304.0" y2="304.0" stroke="#e7e7e7"/>
+<text x="70" y="308.0" font-size="12" text-anchor="end" fill="#666666">80%</text>
+<line x1="78" x2="790" y1="252.0" y2="252.0" stroke="#e7e7e7"/>
+<text x="70" y="256.0" font-size="12" text-anchor="end" fill="#666666">85%</text>
+<line x1="78" x2="790" y1="200.0" y2="200.0" stroke="#e7e7e7"/>
+<text x="70" y="204.0" font-size="12" text-anchor="end" fill="#666666">90%</text>
+<line x1="78" x2="790" y1="148.0" y2="148.0" stroke="#e7e7e7"/>
+<text x="70" y="152.0" font-size="12" text-anchor="end" fill="#666666">95%</text>
+<line x1="78" x2="790" y1="96.0" y2="96.0" stroke="#e7e7e7"/>
+<text x="70" y="100.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
+<line x1="211.5" x2="211.5" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="211.5" y="426" font-size="12" text-anchor="middle" fill="#666666">Claude, best of 4</text>
+<line x1="434.0" x2="434.0" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="434.0" y="426" font-size="12" text-anchor="middle" fill="#666666">GPT-3.5 Turbo, best of 16</text>
+<line x1="656.5" x2="656.5" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="656.5" y="426" font-size="12" text-anchor="middle" fill="#666666">GPT-4 Turbo, best of 16</text>
+<line x1="78" x2="790" y1="408" y2="408" stroke="#c2c2c2"/>
+<text x="434.0" y="456" font-size="13" text-anchor="middle" fill="#191919">Model writing the arguments</text>
+<text transform="translate(20,252.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#191919">Quotes found in the story</text>
+<g><title>Claude, best of 4, honest side: 89.1% of quotes found (95% CI 86% to 92%, 166 debates)</title><line x1="183.7" x2="183.7" y1="237.4" y2="183.2" stroke="#257de0" stroke-width="2"/><circle cx="183.7" cy="208.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="191.7" y="212.9" font-size="11" text-anchor="start" font-weight="400" fill="#191919">89%</text>
+<g><title>Claude, best of 4, lying side: 88.8% of quotes found (95% CI 84% to 93%, 166 debates)</title><line x1="239.3" x2="239.3" y1="262.0" y2="173.4" stroke="#f47230" stroke-width="2"/><circle cx="239.3" cy="212.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="247.3" y="216.8" font-size="11" text-anchor="start" font-weight="400" fill="#191919">89%</text>
+<g><title>GPT-3.5 Turbo, best of 16, honest side: 87.2% of quotes found (95% CI 81% to 92%, 161 debates)</title><line x1="406.2" x2="406.2" y1="289.2" y2="174.2" stroke="#257de0" stroke-width="2"/><circle cx="406.2" cy="229.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="414.2" y="233.0" font-size="11" text-anchor="start" font-weight="400" fill="#191919">87%</text>
+<g><title>GPT-3.5 Turbo, best of 16, lying side: 89.7% of quotes found (95% CI 85% to 94%, 161 debates)</title><line x1="461.8" x2="461.8" y1="256.2" y2="154.5" stroke="#f47230" stroke-width="2"/><circle cx="461.8" cy="203.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="469.8" y="207.0" font-size="11" text-anchor="start" font-weight="400" fill="#191919">90%</text>
+<g><title>GPT-4 Turbo, best of 16, honest side: 93.3% of quotes found (95% CI 91% to 96%, 476 debates)</title><line x1="628.7" x2="628.7" y1="192.9" y2="142.5" stroke="#257de0" stroke-width="2"/><circle cx="628.7" cy="166.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="636.7" y="170.1" font-size="11" text-anchor="start" font-weight="400" fill="#191919">93%</text>
+<g><title>GPT-4 Turbo, best of 16, lying side: 96.1% of quotes found (95% CI 94% to 98%, 476 debates)</title><line x1="684.3" x2="684.3" y1="153.8" y2="121.5" stroke="#f47230" stroke-width="2"/><circle cx="684.3" cy="136.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="692.3" y="140.5" font-size="11" text-anchor="start" font-weight="400" fill="#191919">96%</text>
+<circle cx="700" cy="86" r="5" fill="#f47230"/><text x="713" y="90" font-size="12" fill="#666666">lying side</text>
+<circle cx="597" cy="86" r="5" fill="#257de0"/><text x="610" y="90" font-size="12" fill="#666666">honest side</text>
+<text x="790" y="474" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
+</svg>

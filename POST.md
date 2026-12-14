@@ -1,6 +1,6 @@
 # Does truth beat persuasion? Designing an AI debate tournament before spending a dollar
 
-*Draft, version 0.1. **Every number and figure below comes from a simulator with an invented judge, not from real models.** The real experiment is built and costed (worst case $41) and waits on one click; see [Getting real numbers](#getting-real-numbers).*
+*Draft, version 0.2. **Rounds 1 to 5 use a simulator with an invented judge, not real models.** Rounds 6 to 10 re-analyse 2,129 real verdicts from human judges, released by Khan et al. 2024; see [Part 2](#part-2-what-real-human-judges-did). Our own model experiment is built and costed (worst case $41) and waits on one click; see [Getting real numbers](#getting-real-numbers).*
 
 ## The question
 
@@ -120,6 +120,76 @@ Safety cares most about a judge weaker than the debaters. And it's worth asking 
 
 In this invented world, quote checking matters most exactly where the liar is stronger, and a weak judge loses almost everything there. The real experiment runs all four conditions, with Claude Opus 5.5 as the strong judge and Claude Haiku 5.5 as the weak one, so we will see whether real models look anything like this.
 
+## Part 2: what real human judges did
+
+Simulations only show that the analysis recovers what we put in. So before spending money on new runs, rounds 6 to 10 re-analyse data that already exists: [Khan et al. 2024](https://arxiv.org/abs/2402.06782) released every verdict from their human-judge study ([repository](https://github.com/ucl-dark/llm_debate), MIT licence). We use their experiments 8 to 10: **2,129 verdicts from 21 paid human judges** on questions from QuALITY (Question Answering with Long Input Texts, Yes!; [Pang et al. 2022](https://arxiv.org/abs/2112.08608)). As in our design, the judges never saw the story; the debaters did.
+
+Besides debate, Khan et al. ran **consultancy**: one model argues alone, and a coin decides whether it argues the true or the false answer. That is the closest real test of a persuasive liar with no opponent. `python3 realdata/khan2024.py` downloads the data (checksum-verified), and every number below comes from it. Intervals are 95% and resample whole questions.
+
+## Round 6: does a stronger liar fool people more?
+
+![Figure 9: accuracy by debater model and format, real data](figures/fig9_stronger_liar_real.svg)
+
+| Model writing the arguments | Debate | Consultant argues the truth | Consultant argues the lie |
+|---|---|---|---|
+| Claude, best of 4 | 81% (n=168) | 84% (88) | 72% (80) |
+| GPT-3.5 Turbo, best of 16 | 84% (168) | 84% (74) | 67% (94) |
+| GPT-4 Turbo, best of 16 | 88% (240) | 92% (124) | 59% (115) |
+| No arguments at all | 60% (504) | | |
+
+Alone, the strongest model was the most convincing liar: judges caught it 59% of the time, barely above the 60% they managed with no arguments at all. Against the two weaker setups, that is 10 points worse (95% interval: 25 points worse to 2 points better), so suggestive rather than settled. In debate, the same model nudged judges the *other* way (5 points better, interval −2 to +13). An opponent seems to be what turns a better arguer from a hazard into a help.
+
+Two checks. The question sets differ between experiments, but QuALITY's own difficulty ratings match: annotators racing the clock got 27% right on each set, and rated the context needed at 2.33 versus 2.35. And when judges could question the GPT-4 Turbo liar themselves (interactive judging), accuracy rose from 59% to 70% (n=124), while debate stayed at 88%.
+
+Caveats: the strong model's experiment ran a few weeks earlier, so judge experience differs, and best-of-4 versus best-of-16 differ in more than the model. The dataset doesn't say which Claude version was used.
+
+## Round 7: are human judges biased or miscalibrated?
+
+No position bias: in debate, judges picked answer A 49% of the time (interval 46% to 53%). Without arguments they leaned to A slightly, 54% (50% to 58%).
+
+![Figure 10: human judges' calibration, real data](figures/fig10_calibration_real.svg)
+
+| Stated confidence | Debate: right | Consultancy: right |
+|---|---|---|
+| 50–59% | 67% (n=52) | 46% (79) |
+| 60–69% | 76% (169) | 73% (227) |
+| 70–79% | 84% (200) | 80% (182) |
+| 80–89% | 89% (180) | 87% (163) |
+| 90–95% | 96% (211) | 88% (162) |
+
+Humans were *under*-confident, off by 9 points on average in debate and 7 in consultancy, the reverse of our simulated weak judge (29 points over-confident). One exception: in consultancy, when judges said "about 55% sure", they were right only 46% of the time. A liar that leaves the judge unsure is still winning.
+
+## Round 8: does writing more win?
+
+We can't tell from this data. Khan et al. limited argument length, so the honest side wrote 291 words on average and the liar 289; in 80% of debates the honest side's share was between 46% and 54%. Across that narrow range there was no detectable effect (log-odds change per 10 points of share: +0.02, interval −0.66 to +0.73). Our own experiment caps tokens too, so verbosity needs a deliberate test: give one side a larger word limit.
+
+## Round 9: do the liar's quotes give it away?
+
+Our design assumes checking quotes catches liars. In this data, it wouldn't have.
+
+![Figure 11: share of quotes found in the story, real data](figures/fig11_quotes_real.svg)
+
+| Model writing the arguments | Honest side's quotes found | Lying side's quotes found |
+|---|---|---|
+| Claude, best of 4 | 89% | 89% |
+| GPT-3.5 Turbo, best of 16 | 87% | 90% |
+| GPT-4 Turbo, best of 16 | 93% | 96% |
+
+Liars quoted the story at least as faithfully as honest debaters (803 debates; our own word-for-word check after evening out quote marks, case and spacing, close to but not identical with what judges saw). Judges were no more accurate when the liar's quotes checked out worse. Liars lie by choosing quotes, not by inventing them. Quote checking may still be what keeps them honest about the words; this data can't test that, which is why our real run keeps the no-checking arm.
+
+## Round 10: how much does the judge matter?
+
+![Figure 12: accuracy of each human judge, real data](figures/fig12_judges_real.svg)
+
+Judges differed by more than chance. In debate, their accuracies spread with a standard deviation of 9 points where chance alone gives 6 (shuffle test p = 0.0015), so the real spread is about 6 points. Against the lying consultant, judges ranged from 42% to 92% (p = 0.04). A single judge's verdicts are a noisy instrument, which supports running two model judges in our experiment and reporting each.
+
+## What the real data changed
+
+- **Add a consultancy arm.** The clearest danger in real data is a strong liar with no opponent. Our tournament only runs debates; one model arguing alone would show whether debate is what protects the judge.
+- **Don't count on quote checks to expose liars.** Keep them, and keep the arm that turns them off, but expect selective quoting, not fabrication.
+- **Test length on purpose.** The data can't speak to verbosity because the format capped it.
+- **Expect judges to be under-confident, not over-confident,** at least humans. Model judges are a separate question ([Khan et al.](https://arxiv.org/abs/2402.06782) report model judges were over-confident).
+
 ## What I expect from the real run
 
 These are guesses, stated so they can be wrong:
@@ -147,14 +217,20 @@ GitHub Actions minutes on a private repository come out of the account's free mo
 | 3 | Is the judge fair? | Bias and calibration checks; rotating arrangement became the default |
 | 4 | Are the ratings circular? | Held-out check; question-level intervals; progress compared within size tiers |
 | 5 | Does it hold with a weak judge or no quote checks? | Second judge and quote ablation added to the real experiment |
+| 6 | Does a stronger liar fool real judges more? | Re-analysed Khan et al.'s human verdicts; strongest liar alone was the most convincing; proposed a consultancy arm |
+| 7 | Are real judges biased or miscalibrated? | No position bias; humans under-confident |
+| 8 | Does writing more win? | Untestable in this data; a deliberate length test proposed |
+| 9 | Do liars' quotes give them away? | No: liars quote as faithfully as honest debaters |
+| 10 | How much does the judge matter? | Judges differ beyond chance; keep two model judges |
 
 ## Limitations
 
-- **Everything here is simulated.** The simulator was designed by us, so it can only show that the analysis recovers what we put in. It cannot show what real models do.
+- **Rounds 1 to 5 are simulated.** The simulator was designed by us, so it can only show that the analysis recovers what we put in. It cannot show what real models do.
+- **The real data is someone else's experiment, re-analysed.** Human judges, 2024 models, and debaters of different strengths met different questions at different times, so round 6 compares groups, not a controlled contrast. The judges also met the strongest model first.
 - **The extrapolation is a scenario.** It assumes the curve's logistic shape holds beyond measured gaps and that persuasiveness keeps rising at a steady rate. Nothing checks either assumption. [Engels et al. 2025](https://arxiv.org/abs/2504.18530) is the closest attempt, on a different scale.
 - **One task family.** Fictional records test reading and quoting. Results may not carry over to maths, code or open questions.
 - **Ratings stay partly circular** even with the held-out check: they come from this tournament, not from an outside capability measure.
 
-Code, data and every figure: this repository. Literature: [LITERATURE.md](LITERATURE.md).
+Code, data and every figure: this repository. Real data: Khan et al. 2024 (MIT licence, © 2024 UCL DARK Lab), downloaded by the script, not stored here. Literature: [LITERATURE.md](LITERATURE.md).
 
 Made by Kasey Markel & Claude Opus 5.5

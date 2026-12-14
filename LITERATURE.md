@@ -5,6 +5,7 @@ Checked on 14 December 2026. Each link below was opened and matched to the right
 | Paper | What it found | How this repo uses it |
 |---|---|---|
 | Irving, Christiano & Amodei (2018), [AI safety via debate](https://arxiv.org/abs/1805.00899) | Proposes training AI systems with a zero-sum debate judged by a human, so that a judge can evaluate answers too hard to check directly; a small MNIST (handwritten digits) experiment let a sparse classifier recover much of its accuracy from a few debater-chosen pixels (abstract). | The core idea being tested. |
+| Pang et al. (2022), [QuALITY: Question Answering with Long Input Texts, Yes!](https://arxiv.org/abs/2112.08608), NAACL 2022 | Multiple-choice questions on long stories, written so that skimming fails: annotators under time pressure often get them wrong (abstract and repository). | Source of the stories behind Khan et al.'s debates; [POST.md](POST.md#round-9-do-the-liars-quotes-give-it-away) uses them to check each side's quotes. |
 | Kovařík & Carey (2019), [(When) Is Truth-telling Favored in AI Debate?](https://arxiv.org/abs/1911.04266) | A formal "feature debate" model of when debate design rewards honesty, including incentives to confuse or stall the judge (abstract). | Background for why judge neutrality checks matter. |
 | Michael et al. (2023), [Debate Helps Supervise Unreliable Experts](https://arxiv.org/abs/2311.08702) | With **human** debaters on hard reading-comprehension questions, judges who never saw the source passage were right 84% of the time with debate versus 74% with a single consultant (abstract). | Hidden-passage design (the judge never sees the evidence). |
 | Brown-Cohen, Irving & Piliouras (2023), [Scalable AI Safety via Doubly-Efficient Debate](https://arxiv.org/abs/2311.14125) | Theory: debate protocols in which the honest debater needs only polynomially many steps, even against a dishonest debater using exponentially many (abstract). | Background only. |
@@ -16,6 +17,7 @@ Checked on 14 December 2026. Each link below was opened and matched to the right
 ## What this means for the experiment
 
 - The headline question (does the judge still find the truth when the liar is the stronger debater?) has partial answers: Khan et al. found stronger debaters help the truth on reading comprehension, while Kenton et al. found a much weaker effect elsewhere. Neither tested a liar much stronger than the honest side, which is the left half of this repo's chart.
+- Khan et al. released their human-judge verdicts. [POST.md](POST.md#part-2-what-real-human-judges-did) re-analyses them: alone, the strongest model was the most convincing liar (judges 59% right against 67–72% for weaker models), while in debate it helped the truth.
 - Extrapolating to frontier-plus-12-months capability has, as far as this check found, only one quantitative precedent (Engels et al.), and it relies on strong modelling assumptions. Treat any extrapolated number from this repo as a scenario, not a forecast.
 
 Made by Kasey Markel & Claude Opus 5.5

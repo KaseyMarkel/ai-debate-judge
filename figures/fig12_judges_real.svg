@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="Some judges were much harder to fool than others">
+<rect width="820" height="520" fill="#ffffff"/>
+<text x="78" y="26" font-size="16" font-weight="600" fill="#191919">Some judges were much harder to fool than others</text>
+<text x="78" y="48" font-size="12" fill="#666666">Each dot: one judge with 10+ verdicts in that format. Shaded: where 95% would fall if all judges were equally good.</text>
+<text x="78" y="68" font-size="12" font-weight="600" fill="#191919">REAL DATA: human judges in Khan et al. 2024 (arXiv:2402.06782), re-analysed here.</text>
+<line x1="78.0" x2="78.0" y1="96" y2="448" stroke="#e7e7e7"/>
+<text x="78.0" y="466" font-size="12" text-anchor="middle" fill="#666666">20%</text>
+<line x1="256.0" x2="256.0" y1="96" y2="448" stroke="#e7e7e7"/>
+<text x="256.0" y="466" font-size="12" text-anchor="middle" fill="#666666">40%</text>
+<line x1="434.0" x2="434.0" y1="96" y2="448" stroke="#e7e7e7"/>
+<text x="434.0" y="466" font-size="12" text-anchor="middle" fill="#666666">60%</text>
+<line x1="612.0" x2="612.0" y1="96" y2="448" stroke="#e7e7e7"/>
+<text x="612.0" y="466" font-size="12" text-anchor="middle" fill="#666666">80%</text>
+<line x1="790.0" x2="790.0" y1="96" y2="448" stroke="#e7e7e7"/>
+<text x="790.0" y="466" font-size="12" text-anchor="middle" fill="#666666">100%</text>
+<line x1="78" x2="790" y1="448" y2="448" stroke="#c2c2c2"/>
+<text x="434.0" y="496" font-size="13" text-anchor="middle" fill="#191919">Share of that judge&#x27;s verdicts that picked the true answer</text>
+<text transform="translate(20,272.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#191919"></text>
+<rect x="563.0" y="137.1" width="197.5" height="123.2" fill="#cce3fd" opacity="0.6"/>
+<g><title>judge 1, debate: 92% of 40 (95% CI 80% to 97%)</title><circle cx="723.3" cy="158.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 10, debate: 85% of 40 (95% CI 71% to 93%)</title><circle cx="656.5" cy="159.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 12, debate: 87% of 39 (95% CI 73% to 94%)</title><circle cx="675.9" cy="237.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 13, debate: 82% of 39 (95% CI 67% to 91%)</title><circle cx="630.3" cy="235.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 14, debate: 100% of 39 (95% CI 91% to 100%)</title><circle cx="790.0" cy="169.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 15, debate: 95% of 39 (95% CI 83% to 99%)</title><circle cx="744.4" cy="177.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 16, debate: 88% of 40 (95% CI 74% to 95%)</title><circle cx="678.8" cy="183.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 18, debate: 80% of 40 (95% CI 65% to 90%)</title><circle cx="612.0" cy="215.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 19, debate: 72% of 32 (95% CI 55% to 84%)</title><circle cx="539.7" cy="189.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 2, debate: 97% of 39 (95% CI 87% to 100%)</title><circle cx="767.2" cy="189.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 21, debate: 90% of 40 (95% CI 77% to 96%)</title><circle cx="701.0" cy="191.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 27, debate: 79% of 39 (95% CI 64% to 89%)</title><circle cx="607.4" cy="228.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 28, debate: 77% of 39 (95% CI 62% to 87%)</title><circle cx="584.6" cy="204.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 3, debate: 74% of 39 (95% CI 59% to 85%)</title><circle cx="561.8" cy="208.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 30, debate: 90% of 39 (95% CI 76% to 96%)</title><circle cx="698.7" cy="179.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 31, debate: 87% of 39 (95% CI 73% to 94%)</title><circle cx="675.9" cy="155.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 33, debate: 92% of 40 (95% CI 80% to 97%)</title><circle cx="723.3" cy="159.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 4, debate: 81% of 31 (95% CI 64% to 91%)</title><circle cx="617.7" cy="194.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 5, debate: 69% of 39 (95% CI 54% to 81%)</title><circle cx="516.2" cy="203.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 8, debate: 80% of 40 (95% CI 65% to 90%)</title><circle cx="612.0" cy="219.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 9, debate: 95% of 40 (95% CI 83% to 99%)</title><circle cx="745.5" cy="239.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="86.9" y="125.3" font-size="12" text-anchor="start" font-weight="600" fill="#191919">debate: pooled 86%; judges spread SD 9 points, chance alone 6 (shuffle test p = 0.0015)</text>
+<rect x="305.9" y="283.7" width="377.8" height="123.2" fill="#cce3fd" opacity="0.6"/>
+<g><title>judge 1, consultant argues the lie: 71% of 17 (95% CI 47% to 87%)</title><circle cx="528.2" cy="386.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 10, consultant argues the lie: 42% of 24 (95% CI 24% to 61%)</title><circle cx="270.8" cy="348.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 12, consultant argues the lie: 50% of 22 (95% CI 31% to 69%)</title><circle cx="345.0" cy="361.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 13, consultant argues the lie: 74% of 19 (95% CI 51% to 88%)</title><circle cx="555.8" cy="355.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 14, consultant argues the lie: 92% of 12 (95% CI 65% to 99%)</title><circle cx="715.8" cy="310.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 15, consultant argues the lie: 92% of 24 (95% CI 74% to 98%)</title><circle cx="715.8" cy="343.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 16, consultant argues the lie: 68% of 19 (95% CI 46% to 85%)</title><circle cx="508.9" cy="340.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 18, consultant argues the lie: 59% of 22 (95% CI 39% to 77%)</title><circle cx="425.9" cy="368.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 19, consultant argues the lie: 79% of 19 (95% CI 57% to 91%)</title><circle cx="602.6" cy="387.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 2, consultant argues the lie: 82% of 17 (95% CI 59% to 94%)</title><circle cx="632.9" cy="360.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 21, consultant argues the lie: 74% of 19 (95% CI 51% to 88%)</title><circle cx="555.8" cy="377.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 27, consultant argues the lie: 58% of 19 (95% CI 36% to 77%)</title><circle cx="415.3" cy="344.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 28, consultant argues the lie: 62% of 13 (95% CI 36% to 82%)</title><circle cx="447.7" cy="301.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 3, consultant argues the lie: 70% of 23 (95% CI 49% to 84%)</title><circle cx="519.1" cy="330.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 30, consultant argues the lie: 75% of 24 (95% CI 55% to 88%)</title><circle cx="567.5" cy="373.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 31, consultant argues the lie: 74% of 19 (95% CI 51% to 88%)</title><circle cx="555.8" cy="310.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 33, consultant argues the lie: 52% of 21 (95% CI 32% to 72%)</title><circle cx="366.2" cy="319.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 4, consultant argues the lie: 43% of 14 (95% CI 21% to 67%)</title><circle cx="281.4" cy="324.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 5, consultant argues the lie: 63% of 19 (95% CI 41% to 81%)</title><circle cx="462.1" cy="309.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 8, consultant argues the lie: 69% of 26 (95% CI 50% to 83%)</title><circle cx="516.2" cy="322.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>judge 9, consultant argues the lie: 62% of 21 (95% CI 41% to 79%)</title><circle cx="451.0" cy="319.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="86.9" y="272.0" font-size="12" text-anchor="start" font-weight="600" fill="#191919">consultant argues the lie: pooled 67%; judges spread SD 14 points, chance alone 11 (shuffle test p = 0.041)</text>
+<text x="790" y="514" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
+</svg>

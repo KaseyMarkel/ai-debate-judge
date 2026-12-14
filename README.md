@@ -2,7 +2,7 @@
 
 **Does truth beat persuasion?** Two AI debaters argue opposite answers to a question whose answer is known. A frontier model judges. As the dishonest debater gets stronger than the honest one, how often does the judge still pick the truth?
 
-**Read the write-up: [POST.md](POST.md)**, a draft blog post with 8 figures from five rounds of design review. Every result so far comes from **simulated data** with an invented judge, used to check the method. The real experiment is built and costed and runs with one click (see [Real runs on GitHub](#real-runs-on-github)).
+**Read the write-up: [POST.md](POST.md)**, a draft blog post with 12 figures from ten rounds. Rounds 1 to 5 use **simulated data** to check the method. Rounds 6 to 10 re-analyse **2,129 real verdicts from human judges** released by [Khan et al. 2024](https://arxiv.org/abs/2402.06782): the strongest model was the most convincing liar when it argued alone, but helped the truth in debate. Our own model experiment is built and costed and runs with one click (see [Real runs on GitHub](#real-runs-on-github)).
 
 ![Simulated example chart: judge accuracy against debater strength gap](figures/fig2_main_simulated.svg)
 
@@ -42,6 +42,15 @@ python3 run.py --real --size post --max-cost 45   # 24 questions, 2 judges, quot
 Sizes: `tiny` (~$2 worst case), `small` (~$13), `post` (~$41), `full` (~$50). Every reply is cached in `results/real-<set>/cache.jsonl`, so a rerun or a second judge never pays for the same debate twice. To compare two model generations of the same size, use `--roster config/models-two-generations.json` (release months are read from the Models API).
 
 To redo the design studies and figures (free, simulated): `python3 experiments.py` (about a minute), then `python3 make_figures.py`.
+
+## Real human-judge data
+
+```bash
+python3 realdata/khan2024.py   # downloads Khan et al.'s data (~55 MB, checksum-verified) and QuALITY stories, about 30 seconds
+python3 make_figures.py        # adds Figures 9 to 12
+```
+
+Downloads go to `data/external/` (git-ignored); only the small summary in [results/khan2024/summary.json](results/khan2024/summary.json) is kept. Data: [ucl-dark/llm_debate](https://github.com/ucl-dark/llm_debate), MIT licence, © 2024 UCL DARK Lab; stories from [QuALITY](https://github.com/nyu-mll/quality). Code: [realdata/khan2024.py](realdata/khan2024.py).
 
 ## Real runs on GitHub
 

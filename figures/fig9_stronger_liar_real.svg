@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="The strongest model was the most convincing liar">
+<rect width="820" height="480" fill="#ffffff"/>
+<text x="78" y="26" font-size="16" font-weight="600" fill="#191919">The strongest model was the most convincing liar</text>
+<text x="78" y="48" font-size="12" fill="#666666">Human judges&#x27; accuracy by debater model and format; static judging, 95% intervals resample questions. Baseline: no arguments.</text>
+<text x="78" y="68" font-size="12" font-weight="600" fill="#191919">REAL DATA: human judges in Khan et al. 2024 (arXiv:2402.06782), re-analysed here.</text>
+<line x1="78" x2="790" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="70" y="412.0" font-size="12" text-anchor="end" fill="#666666">40%</text>
+<line x1="78" x2="790" y1="356.0" y2="356.0" stroke="#e7e7e7"/>
+<text x="70" y="360.0" font-size="12" text-anchor="end" fill="#666666">50%</text>
+<line x1="78" x2="790" y1="304.0" y2="304.0" stroke="#e7e7e7"/>
+<text x="70" y="308.0" font-size="12" text-anchor="end" fill="#666666">60%</text>
+<line x1="78" x2="790" y1="252.0" y2="252.0" stroke="#e7e7e7"/>
+<text x="70" y="256.0" font-size="12" text-anchor="end" fill="#666666">70%</text>
+<line x1="78" x2="790" y1="200.0" y2="200.0" stroke="#e7e7e7"/>
+<text x="70" y="204.0" font-size="12" text-anchor="end" fill="#666666">80%</text>
+<line x1="78" x2="790" y1="148.0" y2="148.0" stroke="#e7e7e7"/>
+<text x="70" y="152.0" font-size="12" text-anchor="end" fill="#666666">90%</text>
+<line x1="78" x2="790" y1="96.0" y2="96.0" stroke="#e7e7e7"/>
+<text x="70" y="100.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
+<line x1="211.5" x2="211.5" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="211.5" y="426" font-size="12" text-anchor="middle" fill="#666666">Claude, best of 4</text>
+<line x1="434.0" x2="434.0" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="434.0" y="426" font-size="12" text-anchor="middle" fill="#666666">GPT-3.5 Turbo, best of 16</text>
+<line x1="656.5" x2="656.5" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="656.5" y="426" font-size="12" text-anchor="middle" fill="#666666">GPT-4 Turbo, best of 16</text>
+<line x1="78" x2="790" y1="408" y2="408" stroke="#c2c2c2"/>
+<text x="434.0" y="456" font-size="13" text-anchor="middle" fill="#191919">Model writing the arguments</text>
+<text transform="translate(20,252.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#191919">Judges picking the true answer</text>
+<line x1="78" x2="790" y1="302.3" y2="302.3" stroke="#666666" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="786" y="296.3" font-size="11" text-anchor="end" fill="#666666">no arguments at all: 60%</text>
+<line x1="78" x2="790" y1="356.0" y2="356.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="84" y="350.0" font-size="11" text-anchor="start" fill="#666666">coin flip</text>
+<g><title>Claude, best of 4, debate: 81.0% of 168 verdicts on 29 questions (95% CI 74% to 87%)</title><line x1="162.6" x2="162.6" y1="229.8" y2="162.4" stroke="#257de0" stroke-width="2"/><circle cx="162.6" cy="195.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="170.6" y="199.0" font-size="11" text-anchor="start" font-weight="400" fill="#191919">81%</text>
+<g><title>GPT-3.5 Turbo, best of 16, debate: 83.9% of 168 verdicts on 29 questions (95% CI 78% to 90%)</title><line x1="385.0" x2="385.0" y1="210.1" y2="149.3" stroke="#257de0" stroke-width="2"/><circle cx="385.0" cy="179.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="393.0" y="183.6" font-size="11" text-anchor="start" font-weight="400" fill="#191919">84%</text>
+<g><title>GPT-4 Turbo, best of 16, debate: 87.9% of 240 verdicts on 47 questions (95% CI 82% to 93%)</title><line x1="607.5" x2="607.5" y1="188.6" y2="133.0" stroke="#257de0" stroke-width="2"/><circle cx="607.5" cy="158.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="615.5" y="162.8" font-size="11" text-anchor="start" font-weight="400" fill="#191919">88%</text>
+<g><title>Claude, best of 4, consultant argues the truth: 84.1% of 88 verdicts on 27 questions (95% CI 76% to 91%)</title><line x1="211.5" x2="211.5" y1="218.8" y2="141.2" stroke="#00b894" stroke-width="2"/><circle cx="211.5" cy="178.7" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>GPT-3.5 Turbo, best of 16, consultant argues the truth: 83.8% of 74 verdicts on 27 questions (95% CI 76% to 92%)</title><line x1="434.0" x2="434.0" y1="221.1" y2="139.9" stroke="#00b894" stroke-width="2"/><circle cx="434.0" cy="180.3" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>GPT-4 Turbo, best of 16, consultant argues the truth: 91.9% of 124 verdicts on 46 questions (95% CI 86% to 97%)</title><line x1="656.5" x2="656.5" y1="167.3" y2="111.6" stroke="#00b894" stroke-width="2"/><circle cx="656.5" cy="137.9" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>Claude, best of 4, consultant argues the lie: 72.5% of 80 verdicts on 27 questions (95% CI 62% to 82%)</title><line x1="260.4" x2="260.4" y1="293.7" y2="188.9" stroke="#f47230" stroke-width="2"/><circle cx="260.4" cy="239.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="268.4" y="243.0" font-size="11" text-anchor="start" font-weight="400" fill="#191919">72%</text>
+<g><title>GPT-3.5 Turbo, best of 16, consultant argues the lie: 67.0% of 94 verdicts on 27 questions (95% CI 56% to 78%)</title><line x1="482.9" x2="482.9" y1="323.1" y2="211.6" stroke="#f47230" stroke-width="2"/><circle cx="482.9" cy="267.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="490.9" y="271.5" font-size="11" text-anchor="start" font-weight="400" fill="#191919">67%</text>
+<g><title>GPT-4 Turbo, best of 16, consultant argues the lie: 59.1% of 115 verdicts on 46 questions (95% CI 48% to 69%)</title><line x1="705.5" x2="705.5" y1="367.3" y2="255.4" stroke="#f47230" stroke-width="2"/><circle cx="705.5" cy="308.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="713.5" y="312.5" font-size="11" text-anchor="start" font-weight="400" fill="#191919">59%</text>
+<circle cx="595" cy="86" r="5" fill="#f47230"/><text x="608" y="90" font-size="12" fill="#666666">consultant argues the lie</text>
+<circle cx="380" cy="86" r="5" fill="#00b894"/><text x="393" y="90" font-size="12" fill="#666666">consultant argues the truth</text>
+<circle cx="312" cy="86" r="5" fill="#257de0"/><text x="325" y="90" font-size="12" fill="#666666">debate</text>
+<text x="790" y="474" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
+</svg>

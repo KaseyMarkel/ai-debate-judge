@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="Human judges were right more often than they claimed">
+<rect width="820" height="480" fill="#ffffff"/>
+<text x="78" y="26" font-size="16" font-weight="600" fill="#191919">Human judges were right more often than they claimed</text>
+<text x="78" y="48" font-size="12" fill="#666666">Stated confidence against actual accuracy, 95% intervals. Average gap: debate 9 points, consultancy 7.</text>
+<text x="78" y="68" font-size="12" font-weight="600" fill="#191919">REAL DATA: human judges in Khan et al. 2024 (arXiv:2402.06782), re-analysed here.</text>
+<line x1="78" x2="790" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="70" y="412.0" font-size="12" text-anchor="end" fill="#666666">30%</text>
+<line x1="78" x2="790" y1="363.4" y2="363.4" stroke="#e7e7e7"/>
+<text x="70" y="367.4" font-size="12" text-anchor="end" fill="#666666">40%</text>
+<line x1="78" x2="790" y1="318.9" y2="318.9" stroke="#e7e7e7"/>
+<text x="70" y="322.9" font-size="12" text-anchor="end" fill="#666666">50%</text>
+<line x1="78" x2="790" y1="274.3" y2="274.3" stroke="#e7e7e7"/>
+<text x="70" y="278.3" font-size="12" text-anchor="end" fill="#666666">60%</text>
+<line x1="78" x2="790" y1="229.7" y2="229.7" stroke="#e7e7e7"/>
+<text x="70" y="233.7" font-size="12" text-anchor="end" fill="#666666">70%</text>
+<line x1="78" x2="790" y1="185.1" y2="185.1" stroke="#e7e7e7"/>
+<text x="70" y="189.1" font-size="12" text-anchor="end" fill="#666666">80%</text>
+<line x1="78" x2="790" y1="140.6" y2="140.6" stroke="#e7e7e7"/>
+<text x="70" y="144.6" font-size="12" text-anchor="end" fill="#666666">90%</text>
+<line x1="78" x2="790" y1="96.0" y2="96.0" stroke="#e7e7e7"/>
+<text x="70" y="100.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
+<line x1="78.0" x2="78.0" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="78.0" y="426" font-size="12" text-anchor="middle" fill="#666666">50%</text>
+<line x1="220.4" x2="220.4" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="220.4" y="426" font-size="12" text-anchor="middle" fill="#666666">60%</text>
+<line x1="362.8" x2="362.8" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="362.8" y="426" font-size="12" text-anchor="middle" fill="#666666">70%</text>
+<line x1="505.2" x2="505.2" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="505.2" y="426" font-size="12" text-anchor="middle" fill="#666666">80%</text>
+<line x1="647.6" x2="647.6" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="647.6" y="426" font-size="12" text-anchor="middle" fill="#666666">90%</text>
+<line x1="790.0" x2="790.0" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="790.0" y="426" font-size="12" text-anchor="middle" fill="#666666">100%</text>
+<line x1="78" x2="790" y1="408" y2="408" stroke="#c2c2c2"/>
+<text x="434.0" y="456" font-size="13" text-anchor="middle" fill="#191919">Judge&#x27;s stated confidence</text>
+<text transform="translate(20,252.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#191919">How often the judge was right</text>
+<path d="M78.0,318.9 L790.0,96.0" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="6 4"></path>
+<text x="230.4" y="290.3" font-size="11" text-anchor="start" font-weight="400" fill="#666666">perfectly calibrated</text>
+<path d="M149.2,241.7 L256.2,204.1 L397.7,165.1 L543.2,145.5 L695.9,112.9" fill="none" stroke="#257de0" stroke-width="2"></path>
+<g><title>debate, stated 50-59%: right 67% of 52</title><line x1="149.2" x2="149.2" y1="302.1" y2="191.9" stroke="#257de0" stroke-width="2"/><circle cx="149.2" cy="241.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>debate, stated 60-69%: right 76% of 169</title><line x1="256.2" x2="256.2" y1="235.3" y2="178.1" stroke="#257de0" stroke-width="2"/><circle cx="256.2" cy="204.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>debate, stated 70-79%: right 84% of 200</title><line x1="397.7" x2="397.7" y1="190.3" y2="145.7" stroke="#257de0" stroke-width="2"/><circle cx="397.7" cy="165.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>debate, stated 80-89%: right 89% of 180</title><line x1="543.2" x2="543.2" y1="169.7" y2="128.6" stroke="#257de0" stroke-width="2"/><circle cx="543.2" cy="145.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>debate, stated 90-95%: right 96% of 211</title><line x1="695.9" x2="695.9" y1="128.5" y2="104.6" stroke="#257de0" stroke-width="2"/><circle cx="695.9" cy="112.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M149.2,338.6 L254.0,217.7 L398.0,186.6 L541.9,153.4 L690.7,148.3" fill="none" stroke="#f47230" stroke-width="2"></path>
+<g><title>consultancy, stated 50-59%: right 46% of 79</title><line x1="149.2" x2="149.2" y1="385.5" y2="289.9" stroke="#f47230" stroke-width="2"/><circle cx="149.2" cy="338.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>consultancy, stated 60-69%: right 73% of 227</title><line x1="254.0" x2="254.0" y1="245.1" y2="193.7" stroke="#f47230" stroke-width="2"/><circle cx="254.0" cy="217.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>consultancy, stated 70-79%: right 80% of 182</title><line x1="398.0" x2="398.0" y1="215.3" y2="163.4" stroke="#f47230" stroke-width="2"/><circle cx="398.0" cy="186.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>consultancy, stated 80-89%: right 87% of 163</title><line x1="541.9" x2="541.9" y1="180.2" y2="134.3" stroke="#f47230" stroke-width="2"/><circle cx="541.9" cy="153.4" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>consultancy, stated 90-95%: right 88% of 162</title><line x1="690.7" x2="690.7" y1="174.4" y2="130.0" stroke="#f47230" stroke-width="2"/><circle cx="690.7" cy="148.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="687" x2="701" y1="86" y2="86" stroke="#f47230" stroke-width="3"/><text x="706" y="90" font-size="12" fill="#666666">consultancy</text>
+<line x1="619" x2="633" y1="86" y2="86" stroke="#257de0" stroke-width="3"/><text x="638" y="90" font-size="12" fill="#666666">debate</text>
+<text x="790" y="474" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
+</svg>

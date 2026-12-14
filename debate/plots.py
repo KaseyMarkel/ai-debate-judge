@@ -18,11 +18,12 @@ FONT = "system-ui,-apple-system,Segoe UI,sans-serif"
 
 class Plot:
     def __init__(self, title: str, subtitle: str = "", simulated: bool = True, signature: str = "",
-                 w: int = 820, h: int = 480, left: int = 78, right: int = 30, bottom: int = 72):
+                 w: int = 820, h: int = 480, left: int = 78, right: int = 30, bottom: int = 72, source: str = ""):
         self.w, self.h = w, h
         self.L, self.R, self.B = left, right, bottom
-        self.T = 96 if simulated else 76
+        self.T = 96 if (simulated or source) else 76
         self.title, self.subtitle, self.simulated, self.signature = title, subtitle, simulated, signature
+        self.source = source  # for real data: names where the data came from, in place of the SIMULATED line
         self.body: list[str] = []
         self.legend_items: list[tuple[str, str, bool]] = []
         self.x0 = self.x1 = self.y0 = self.y1 = None
@@ -101,6 +102,8 @@ class Plot:
         if self.simulated:
             o.append(f'<text x="{L}" y="68" font-size="12" font-weight="600" fill="{INK}">'
                      f'SIMULATED DATA: invented judges and debaters, used to design the experiment.</text>')
+        elif self.source:
+            o.append(f'<text x="{L}" y="68" font-size="12" font-weight="600" fill="{INK}">REAL DATA: {escape(self.source)}</text>')
         if self.x0 is not None:
             for t in self.yticks:
                 o.append(f'<line x1="{L}" x2="{w - R}" y1="{self.py(t):.1f}" y2="{self.py(t):.1f}" stroke="{GRID}"/>')
