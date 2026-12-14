@@ -33,7 +33,7 @@ A real run calls the Anthropic API and costs money. It stops before any call tha
 pip install -r requirements.txt
 ant auth login                         # or put ANTHROPIC_API_KEY in a .env file (copy .env.example)
 python3 run.py --real --tiny           # 2 questions, 1 round, Haiku vs Sonnet, Opus judging
-python3 run.py --real --n 10           # full roster: about $37 worst case, usually much less
+python3 run.py --real --n 10           # full roster: about $50 worst case, usually much less
 ```
 
 Results land in `results/real-dossier/`: `chart.svg`, `report.md`, `summary.json`, and every transcript in `debates.jsonl`. Other options: `python3 run.py --help` (for example `--judge claude-haiku-5-5` to test a judge weaker than the debaters, which is the regime that matters most for oversight).
