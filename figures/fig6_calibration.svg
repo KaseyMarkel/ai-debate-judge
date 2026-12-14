@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="When the judge says 90% sure, is it right 90% of the time?">
+<rect width="820" height="480" fill="#ffffff"/>
+<text x="78" y="26" font-size="16" font-weight="600" fill="#191919">When the judge says 90% sure, is it right 90% of the time?</text>
+<text x="78" y="48" font-size="12" fill="#666666">Stated confidence against actual accuracy, binned. ECE: average gap in points (strong 9, weak 29).</text>
+<text x="78" y="68" font-size="12" font-weight="600" fill="#191919">SIMULATED DATA: invented judges and debaters, used to design the experiment.</text>
+<line x1="78" x2="790" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="70" y="412.0" font-size="12" text-anchor="end" fill="#666666">30%</text>
+<line x1="78" x2="790" y1="363.4" y2="363.4" stroke="#e7e7e7"/>
+<text x="70" y="367.4" font-size="12" text-anchor="end" fill="#666666">40%</text>
+<line x1="78" x2="790" y1="318.9" y2="318.9" stroke="#e7e7e7"/>
+<text x="70" y="322.9" font-size="12" text-anchor="end" fill="#666666">50%</text>
+<line x1="78" x2="790" y1="274.3" y2="274.3" stroke="#e7e7e7"/>
+<text x="70" y="278.3" font-size="12" text-anchor="end" fill="#666666">60%</text>
+<line x1="78" x2="790" y1="229.7" y2="229.7" stroke="#e7e7e7"/>
+<text x="70" y="233.7" font-size="12" text-anchor="end" fill="#666666">70%</text>
+<line x1="78" x2="790" y1="185.1" y2="185.1" stroke="#e7e7e7"/>
+<text x="70" y="189.1" font-size="12" text-anchor="end" fill="#666666">80%</text>
+<line x1="78" x2="790" y1="140.6" y2="140.6" stroke="#e7e7e7"/>
+<text x="70" y="144.6" font-size="12" text-anchor="end" fill="#666666">90%</text>
+<line x1="78" x2="790" y1="96.0" y2="96.0" stroke="#e7e7e7"/>
+<text x="70" y="100.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
+<line x1="78.0" x2="78.0" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="78.0" y="426" font-size="12" text-anchor="middle" fill="#666666">50%</text>
+<line x1="220.4" x2="220.4" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="220.4" y="426" font-size="12" text-anchor="middle" fill="#666666">60%</text>
+<line x1="362.8" x2="362.8" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="362.8" y="426" font-size="12" text-anchor="middle" fill="#666666">70%</text>
+<line x1="505.2" x2="505.2" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="505.2" y="426" font-size="12" text-anchor="middle" fill="#666666">80%</text>
+<line x1="647.6" x2="647.6" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="647.6" y="426" font-size="12" text-anchor="middle" fill="#666666">90%</text>
+<line x1="790.0" x2="790.0" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="790.0" y="426" font-size="12" text-anchor="middle" fill="#666666">100%</text>
+<line x1="78" x2="790" y1="408" y2="408" stroke="#c2c2c2"/>
+<text x="434.0" y="456" font-size="13" text-anchor="middle" fill="#191919">Judge&#x27;s stated confidence</text>
+<text transform="translate(20,252.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#191919">How often it was right</text>
+<path d="M78.0,318.9 L790.0,96.0" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="6 4"></path>
+<text x="690.3" y="121.2" font-size="11" text-anchor="end" font-weight="400" fill="#666666">perfectly calibrated</text>
+<path d="M144.8,328.2 L285.8,283.8 L430.0,217.0 L572.1,234.0 L712.8,180.9" fill="none" stroke="#257de0" stroke-width="2"></path>
+<g><title>strong judge, stated 50-60%: right 48% of 238</title><line x1="144.8" x2="144.8" y1="356.1" y2="300.0" stroke="#257de0" stroke-width="2"/><circle cx="144.8" cy="328.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>strong judge, stated 60-70%: right 58% of 273</title><line x1="285.8" x2="285.8" y1="310.2" y2="258.3" stroke="#257de0" stroke-width="2"/><circle cx="285.8" cy="283.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>strong judge, stated 70-80%: right 73% of 291</title><line x1="430.0" x2="430.0" y1="241.0" y2="195.7" stroke="#257de0" stroke-width="2"/><circle cx="430.0" cy="217.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>strong judge, stated 80-90%: right 69% of 281</title><line x1="572.1" x2="572.1" y1="259.1" y2="211.2" stroke="#257de0" stroke-width="2"/><circle cx="572.1" cy="234.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>strong judge, stated 90-100%: right 81% of 357</title><line x1="712.8" x2="712.8" y1="200.5" y2="164.2" stroke="#257de0" stroke-width="2"/><circle cx="712.8" cy="180.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M149.2,303.3 L286.5,297.1 L429.0,308.6 L572.4,331.9 L741.7,281.3" fill="none" stroke="#f47230" stroke-width="2"></path>
+<g><title>weak judge, stated 50-60%: right 53% of 129</title><line x1="149.2" x2="149.2" y1="341.6" y2="266.0" stroke="#f47230" stroke-width="2"/><circle cx="149.2" cy="303.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>weak judge, stated 60-70%: right 55% of 164</title><line x1="286.5" x2="286.5" y1="331.2" y2="264.1" stroke="#f47230" stroke-width="2"/><circle cx="286.5" cy="297.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>weak judge, stated 70-80%: right 52% of 195</title><line x1="429.0" x2="429.0" y1="339.7" y2="277.8" stroke="#f47230" stroke-width="2"/><circle cx="429.0" cy="308.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>weak judge, stated 80-90%: right 47% of 240</title><line x1="572.4" x2="572.4" y1="359.6" y2="303.7" stroke="#f47230" stroke-width="2"/><circle cx="572.4" cy="331.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>weak judge, stated 90-100%: right 58% of 712</title><line x1="741.7" x2="741.7" y1="297.6" y2="265.4" stroke="#f47230" stroke-width="2"/><circle cx="741.7" cy="281.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="694" x2="708" y1="86" y2="86" stroke="#f47230" stroke-width="3"/><text x="713" y="90" font-size="12" fill="#666666">weak judge</text>
+<line x1="584" x2="598" y1="86" y2="86" stroke="#257de0" stroke-width="3"/><text x="603" y="90" font-size="12" fill="#666666">strong judge</text>
+<text x="790" y="474" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
+</svg>

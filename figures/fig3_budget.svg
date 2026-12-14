@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="How many questions does a clear answer need?">
+<rect width="820" height="480" fill="#ffffff"/>
+<text x="78" y="26" font-size="16" font-weight="600" fill="#191919">How many questions does a clear answer need?</text>
+<text x="78" y="48" font-size="12" fill="#666666">Accuracy when both debaters are equally strong, estimated 150 times per design. Band: middle 95% of estimates.</text>
+<text x="78" y="68" font-size="12" font-weight="600" fill="#191919">SIMULATED DATA: invented judges and debaters, used to design the experiment.</text>
+<line x1="78" x2="790" y1="408.0" y2="408.0" stroke="#e7e7e7"/>
+<text x="70" y="412.0" font-size="12" text-anchor="end" fill="#666666">50%</text>
+<line x1="78" x2="790" y1="345.6" y2="345.6" stroke="#e7e7e7"/>
+<text x="70" y="349.6" font-size="12" text-anchor="end" fill="#666666">60%</text>
+<line x1="78" x2="790" y1="283.2" y2="283.2" stroke="#e7e7e7"/>
+<text x="70" y="287.2" font-size="12" text-anchor="end" fill="#666666">70%</text>
+<line x1="78" x2="790" y1="220.8" y2="220.8" stroke="#e7e7e7"/>
+<text x="70" y="224.8" font-size="12" text-anchor="end" fill="#666666">80%</text>
+<line x1="78" x2="790" y1="158.4" y2="158.4" stroke="#e7e7e7"/>
+<text x="70" y="162.4" font-size="12" text-anchor="end" fill="#666666">90%</text>
+<line x1="78" x2="790" y1="96.0" y2="96.0" stroke="#e7e7e7"/>
+<text x="70" y="100.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
+<line x1="124.4" x2="124.4" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="124.4" y="426" font-size="12" text-anchor="middle" fill="#666666">2 ($7)</text>
+<line x1="279.2" x2="279.2" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="279.2" y="426" font-size="12" text-anchor="middle" fill="#666666">4 ($13)</text>
+<line x1="434.0" x2="434.0" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="434.0" y="426" font-size="12" text-anchor="middle" fill="#666666">8 ($26)</text>
+<line x1="588.8" x2="588.8" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="588.8" y="426" font-size="12" text-anchor="middle" fill="#666666">16 ($52)</text>
+<line x1="743.6" x2="743.6" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="743.6" y="426" font-size="12" text-anchor="middle" fill="#666666">32 ($105)</text>
+<line x1="78" x2="790" y1="408" y2="408" stroke="#c2c2c2"/>
+<text x="434.0" y="456" font-size="13" text-anchor="middle" fill="#191919">Questions in the run (worst-case cost for one judge, 3 debaters, 1 round)</text>
+<text transform="translate(20,252.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#191919">Estimated accuracy at equal strength</text>
+<polygon points="124.4,131.6 279.2,158.6 434.0,198.9 588.8,214.5 743.6,225.3 743.6,290.4 588.8,305.9 434.0,329.7 279.2,361.6 124.4,381.8" fill="#cce3fd" opacity="0.6"/>
+<path d="M124.4,248.3 L279.2,254.4 L434.0,260.3 L588.8,257.4 L743.6,256.5" fill="none" stroke="#257de0" stroke-width="2"></path>
+<line x1="78" x2="790" y1="257.4" y2="257.4" stroke="#666666" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="84" y="251.4" font-size="11" text-anchor="start" fill="#666666">true value 74%</text>
+<g><title>2 questions (72 debates): 95% of estimates between 54% and 94%</title><circle cx="124.4" cy="248.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="124.4" y="123.6" font-size="11" text-anchor="middle" font-weight="400" fill="#666666">54% to 94%</text>
+<g><title>4 questions (144 debates): 95% of estimates between 57% and 90%</title><circle cx="279.2" cy="254.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="279.2" y="150.6" font-size="11" text-anchor="middle" font-weight="400" fill="#666666">57% to 90%</text>
+<g><title>8 questions (288 debates): 95% of estimates between 63% and 84%</title><circle cx="434.0" cy="260.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="434.0" y="190.9" font-size="11" text-anchor="middle" font-weight="400" fill="#666666">63% to 84%</text>
+<g><title>16 questions (576 debates): 95% of estimates between 66% and 81%</title><circle cx="588.8" cy="257.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="588.8" y="206.5" font-size="11" text-anchor="middle" font-weight="400" fill="#666666">66% to 81%</text>
+<g><title>32 questions (1152 debates): 95% of estimates between 69% and 79%</title><circle cx="743.6" cy="256.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="743.6" y="217.3" font-size="11" text-anchor="middle" font-weight="400" fill="#666666">69% to 79%</text>
+<line x1="652" x2="666" y1="86" y2="86" stroke="#257de0" stroke-width="3"/><text x="671" y="90" font-size="12" fill="#666666">average estimate</text>
+<text x="790" y="474" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
+</svg>

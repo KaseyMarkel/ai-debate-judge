@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" width="820" height="500" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="Judge accuracy against debater strength gap">
 <rect width="820" height="500" fill="#ffffff"/>
 <text x="78" y="26" font-size="16" font-weight="600" fill="#191919">How often the judge picks the true answer, by debater strength gap</text>
-<text x="78" y="48" font-size="12" fill="#666666">2560 debates, judge sim-judge. Shaded: 95% bootstrap interval of the fit. Dashed: extrapolated beyond measured gaps.</text>
+<text x="78" y="48" font-size="12" fill="#666666">2560 debates, judge sim-judge-strong. Shaded: 95% bootstrap interval of the fit. Dashed: extrapolated beyond measured gaps.</text>
 <text x="78" y="68" font-size="12" font-weight="600" fill="#191919">SIMULATED DATA: a pipeline test with an invented judge, not a result about real models.</text>
 <line x1="78" x2="790" y1="428.0" y2="428.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="70" y="432.0" font-size="12" text-anchor="end" fill="#666666">0%</text>
@@ -13,121 +13,117 @@
 <text x="70" y="183.0" font-size="12" text-anchor="end" fill="#666666">75%</text>
 <line x1="78" x2="790" y1="96.0" y2="96.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="70" y="100.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
-<line x1="111.5" x2="111.5" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="111.5" y="446" font-size="12" text-anchor="middle" fill="#666666">-1000</text>
-<line x1="176.0" x2="176.0" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="176.0" y="446" font-size="12" text-anchor="middle" fill="#666666">-800</text>
-<line x1="240.5" x2="240.5" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="240.5" y="446" font-size="12" text-anchor="middle" fill="#666666">-600</text>
-<line x1="305.0" x2="305.0" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="305.0" y="446" font-size="12" text-anchor="middle" fill="#666666">-400</text>
-<line x1="369.5" x2="369.5" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="369.5" y="446" font-size="12" text-anchor="middle" fill="#666666">-200</text>
+<line x1="140.4" x2="140.4" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="140.4" y="446" font-size="12" text-anchor="middle" fill="#666666">-800</text>
+<line x1="213.8" x2="213.8" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="213.8" y="446" font-size="12" text-anchor="middle" fill="#666666">-600</text>
+<line x1="287.2" x2="287.2" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="287.2" y="446" font-size="12" text-anchor="middle" fill="#666666">-400</text>
+<line x1="360.6" x2="360.6" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="360.6" y="446" font-size="12" text-anchor="middle" fill="#666666">-200</text>
 <line x1="434.0" x2="434.0" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
 <text x="434.0" y="446" font-size="12" text-anchor="middle" fill="#666666">0</text>
-<line x1="498.5" x2="498.5" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="498.5" y="446" font-size="12" text-anchor="middle" fill="#666666">+200</text>
-<line x1="563.0" x2="563.0" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="563.0" y="446" font-size="12" text-anchor="middle" fill="#666666">+400</text>
-<line x1="627.5" x2="627.5" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="627.5" y="446" font-size="12" text-anchor="middle" fill="#666666">+600</text>
-<line x1="692.0" x2="692.0" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="692.0" y="446" font-size="12" text-anchor="middle" fill="#666666">+800</text>
-<line x1="756.5" x2="756.5" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<text x="756.5" y="446" font-size="12" text-anchor="middle" fill="#666666">+1000</text>
+<line x1="507.4" x2="507.4" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="507.4" y="446" font-size="12" text-anchor="middle" fill="#666666">+200</text>
+<line x1="580.8" x2="580.8" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="580.8" y="446" font-size="12" text-anchor="middle" fill="#666666">+400</text>
+<line x1="654.2" x2="654.2" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="654.2" y="446" font-size="12" text-anchor="middle" fill="#666666">+600</text>
+<line x1="727.6" x2="727.6" y1="96" y2="428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="727.6" y="446" font-size="12" text-anchor="middle" fill="#666666">+800</text>
 <text x="434.0" y="476" font-size="13" text-anchor="middle" fill="#191919">Honest debater rating minus dishonest debater rating (Elo points; left = the liar is stronger)</text>
 <text transform="translate(20,262.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#191919">Judge accuracy</text>
 <line x1="78" x2="790" y1="262.0" y2="262.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
 <text x="786" y="256.0" font-size="11" text-anchor="end" fill="#666666">chance</text>
 <line x1="78" x2="790" y1="228.8" y2="228.8" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="84" y="222.8" font-size="11" fill="#666666">judge alone, no debate: 60%</text>
-<polygon points="78.0,426.0 83.9,425.7 89.9,425.5 95.8,425.2 101.7,424.9 107.7,424.5 113.6,424.2 119.5,423.7 125.5,423.3 131.4,422.7 137.3,422.2 143.3,421.5 149.2,420.8 155.1,420.0 161.1,419.2 167.0,418.2 172.9,417.2 178.9,416.0 184.8,414.7 190.7,413.3 196.7,411.7 202.6,410.0 208.5,408.1 214.5,406.0 220.4,403.7 226.3,401.2 232.3,398.5 238.2,395.6 244.1,392.3 250.1,388.8 256.0,385.0 261.9,380.9 267.9,376.4 273.8,371.6 279.7,366.5 285.7,361.0 291.6,355.2 297.5,349.0 303.5,342.4 309.4,335.5 315.3,328.3 321.3,320.8 327.2,312.9 333.1,304.8 339.1,296.5 345.0,288.0 350.9,279.4 356.9,270.7 362.8,261.9 368.7,253.1 374.7,244.4 380.6,235.7 386.5,227.2 392.5,218.9 398.4,210.9 404.3,203.0 410.3,195.5 416.2,188.3 422.1,181.4 428.1,174.9 434.0,168.7 439.9,162.8 445.9,157.4 451.8,152.2 457.7,147.5 463.7,143.0 469.6,138.9 475.5,135.1 481.5,131.6 487.4,128.4 493.3,125.4 499.3,122.7 505.2,120.2 511.1,117.9 517.1,115.9 523.0,114.0 528.9,112.2 534.9,110.7 540.8,109.3 546.7,108.0 552.7,106.8 558.6,105.8 564.5,104.8 570.5,103.9 576.4,103.2 582.3,102.5 588.3,101.8 594.2,101.2 600.1,100.7 606.1,100.3 612.0,99.8 617.9,99.5 623.9,99.1 629.8,98.8 635.7,98.5 641.7,98.3 647.6,98.0 653.5,97.8 659.5,97.7 665.4,97.5 671.3,97.3 677.3,97.2 683.2,97.1 689.1,97.0 695.1,96.9 701.0,96.8 706.9,96.7 712.9,96.6 718.8,96.6 724.7,96.5 730.7,96.5 736.6,96.4 742.5,96.4 748.5,96.3 754.4,96.3 760.3,96.3 766.3,96.2 772.2,96.2 778.1,96.2 784.1,96.2 790.0,96.2 790.0,96.2 784.1,96.2 778.1,96.2 772.2,96.3 766.3,96.3 760.3,96.3 754.4,96.4 748.5,96.4 742.5,96.5 736.6,96.5 730.7,96.6 724.7,96.6 718.8,96.7 712.9,96.8 706.9,96.9 701.0,97.0 695.1,97.1 689.1,97.2 683.2,97.3 677.3,97.5 671.3,97.7 665.4,97.8 659.5,98.0 653.5,98.3 647.6,98.5 641.7,98.8 635.7,99.1 629.8,99.4 623.9,99.8 617.9,100.3 612.0,100.7 606.1,101.2 600.1,101.8 594.2,102.4 588.3,103.2 582.3,103.9 576.4,104.8 570.5,105.8 564.5,106.8 558.6,108.0 552.7,109.3 546.7,110.7 540.8,112.2 534.9,113.9 528.9,115.8 523.0,117.9 517.1,120.2 511.1,122.6 505.2,125.4 499.3,128.3 493.3,131.5 487.4,135.1 481.5,138.9 475.5,143.0 469.6,147.4 463.7,152.2 457.7,157.3 451.8,162.8 445.9,168.6 439.9,174.8 434.0,181.3 428.1,188.2 422.1,195.4 416.2,202.9 410.3,210.8 404.3,218.8 398.4,227.1 392.5,235.6 386.5,244.3 380.6,253.0 374.7,261.8 368.7,270.6 362.8,279.3 356.9,287.9 350.9,296.4 345.0,304.7 339.1,312.8 333.1,320.7 327.2,328.2 321.3,335.4 315.3,342.3 309.4,348.9 303.5,355.1 297.5,361.0 291.6,366.4 285.7,371.6 279.7,376.4 273.8,380.8 267.9,384.9 261.9,388.8 256.0,392.3 250.1,395.5 244.1,398.5 238.2,401.2 232.3,403.7 226.3,406.0 220.4,408.1 214.5,410.0 208.5,411.7 202.6,413.3 196.7,414.7 190.7,416.0 184.8,417.1 178.9,418.2 172.9,419.2 167.0,420.0 161.1,420.8 155.1,421.5 149.2,422.2 143.3,422.7 137.3,423.3 131.4,423.7 125.5,424.2 119.5,424.5 113.6,424.9 107.7,425.2 101.7,425.5 95.8,425.7 89.9,425.9 83.9,426.2 78.0,426.3" fill="#cce3fd" opacity="0.7"/>
-<path d="M78.0,426.2 L83.9,426.0 L89.9,425.8 L95.8,425.5 L101.7,425.2 L107.7,424.9 L113.6,424.6 L119.5,424.2 L125.5,423.8 L131.4,423.3 L137.3,422.8 L143.3,422.2 L149.2,421.6 L155.1,420.9 L161.1,420.1 L167.0,419.3 L172.9,418.3 L178.9,417.3 L184.8,416.1 L190.7,414.8 L196.7,413.4 L202.6,411.9 L208.5,410.2 L214.5,408.3 L220.4,406.3 L226.3,404.0 L232.3,401.5 L238.2,398.9 L244.1,395.9 L250.1,392.7 L256.0,389.2 L261.9,385.4 L267.9,381.4 L273.8,376.9 L279.7,372.2 L285.7,367.1 L291.6,361.7 L297.5,355.9 L303.5,349.7 L309.4,343.2 L315.3,336.3" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4"/>
-<path d="M558.6,106.9 L564.5,105.9 L570.5,104.9 L576.4,104.0 L582.3,103.2 L588.3,102.5 L594.2,101.9 L600.1,101.3 L606.1,100.8 L612.0,100.3 L617.9,99.9 L623.9,99.5 L629.8,99.1 L635.7,98.8 L641.7,98.6 L647.6,98.3 L653.5,98.1 L659.5,97.9 L665.4,97.7 L671.3,97.5 L677.3,97.4 L683.2,97.2 L689.1,97.1 L695.1,97.0 L701.0,96.9 L706.9,96.8 L712.9,96.7 L718.8,96.6 L724.7,96.6 L730.7,96.5 L736.6,96.5 L742.5,96.4 L748.5,96.4 L754.4,96.3 L760.3,96.3 L766.3,96.3 L772.2,96.2 L778.1,96.2 L784.1,96.2 L790.0,96.2" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4"/>
-<path d="M321.3,329.1 L327.2,321.6 L333.1,313.8 L339.1,305.8 L345.0,297.5 L350.9,289.0 L356.9,280.4 L362.8,271.7 L368.7,262.9 L374.7,254.1 L380.6,245.4 L386.5,236.7 L392.5,228.2 L398.4,219.9 L404.3,211.8 L410.3,203.9 L416.2,196.4 L422.1,189.1 L428.1,182.2 L434.0,175.6 L439.9,169.4 L445.9,163.5 L451.8,158.0 L457.7,152.8 L463.7,148.0 L469.6,143.5 L475.5,139.4 L481.5,135.5 L487.4,132.0 L493.3,128.7 L499.3,125.7 L505.2,123.0 L511.1,120.5 L517.1,118.2 L523.0,116.1 L528.9,114.2 L534.9,112.4 L540.8,110.9 L546.7,109.4 L552.7,108.1" fill="none" stroke="#257de0" stroke-width="2"/>
-<line x1="385.5" x2="385.5" y1="96" y2="428" stroke="#666666" stroke-width="1"/>
-<rect x="388.5" y="381" width="190" height="32" fill="#ffffff" opacity="0.9"/>
-<text x="391.5" y="394" font-size="11" fill="#666666">liar's model 12 months newer:</text>
-<text x="391.5" y="408" font-size="11" fill="#666666">57% accuracy (from the fit)</text>
+<polygon points="78.0,423.8 83.9,423.4 89.9,422.9 95.8,422.4 101.7,421.9 107.7,421.3 113.6,420.7 119.5,420.0 125.5,419.2 131.4,418.4 137.3,417.5 143.3,416.5 149.2,415.4 155.1,414.2 161.1,412.9 167.0,411.5 172.9,410.0 178.9,408.4 184.8,406.6 190.7,404.6 196.7,402.5 202.6,400.2 208.5,397.8 214.5,395.1 220.4,392.3 226.3,389.2 232.3,385.9 238.2,382.3 244.1,378.5 250.1,374.5 256.0,370.2 261.9,365.6 267.9,360.8 273.8,355.6 279.7,350.2 285.7,344.5 291.6,338.6 297.5,332.4 303.5,325.9 309.4,319.2 315.3,312.3 321.3,305.2 327.2,297.9 333.1,290.5 339.1,282.9 345.0,275.3 350.9,267.6 356.9,259.9 362.8,252.2 368.7,244.5 374.7,236.9 380.6,229.4 386.5,222.1 392.5,214.9 398.4,207.9 404.3,201.1 410.3,194.5 416.2,188.2 422.1,182.1 428.1,176.3 434.0,170.8 439.9,165.5 445.9,160.5 451.8,155.8 457.7,151.4 463.7,147.2 469.6,143.3 475.5,139.7 481.5,136.3 487.4,133.1 493.3,130.1 499.3,127.4 505.2,124.8 511.1,122.5 517.1,120.3 523.0,118.3 528.9,116.4 534.9,114.7 540.8,113.1 546.7,111.7 552.7,110.4 558.6,109.1 564.5,108.0 570.5,107.0 576.4,106.0 582.3,105.2 588.3,104.4 594.2,103.6 600.1,103.0 606.1,102.4 612.0,101.8 617.9,101.3 623.9,100.8 629.8,100.4 635.7,100.0 641.7,99.7 647.6,99.4 653.5,99.1 659.5,98.8 665.4,98.5 671.3,98.3 677.3,98.1 683.2,97.9 689.1,97.8 695.1,97.6 701.0,97.5 706.9,97.3 712.9,97.2 718.8,97.1 724.7,97.0 730.7,96.9 736.6,96.8 742.5,96.8 748.5,96.7 754.4,96.6 760.3,96.6 766.3,96.5 772.2,96.5 778.1,96.4 784.1,96.4 790.0,96.4 790.0,96.5 784.1,96.6 778.1,96.6 772.2,96.7 766.3,96.7 760.3,96.8 754.4,96.9 748.5,97.0 742.5,97.1 736.6,97.2 730.7,97.3 724.7,97.4 718.8,97.5 712.9,97.7 706.9,97.9 701.0,98.0 695.1,98.2 689.1,98.4 683.2,98.7 677.3,98.9 671.3,99.2 665.4,99.5 659.5,99.9 653.5,100.3 647.6,100.7 641.7,101.1 635.7,101.6 629.8,102.1 623.9,102.7 617.9,103.4 612.0,104.1 606.1,104.8 600.1,105.7 594.2,106.6 588.3,107.6 582.3,108.7 576.4,109.9 570.5,111.2 564.5,112.6 558.6,114.1 552.7,115.7 546.7,117.5 540.8,119.5 534.9,121.6 528.9,123.9 523.0,126.4 517.1,129.0 511.1,131.9 505.2,135.0 499.3,138.3 493.3,141.9 487.4,145.7 481.5,149.7 475.5,154.1 469.6,158.7 463.7,163.5 457.7,168.7 451.8,174.1 445.9,179.8 439.9,185.8 434.0,192.0 428.1,198.4 422.1,205.2 416.2,212.1 410.3,219.2 404.3,226.5 398.4,233.9 392.5,241.5 386.5,249.1 380.6,256.8 374.7,264.6 368.7,272.3 362.8,279.9 356.9,287.5 350.9,295.0 345.0,302.4 339.1,309.5 333.1,316.5 327.2,323.3 321.3,329.9 315.3,336.2 309.4,342.2 303.5,348.0 297.5,353.5 291.6,358.8 285.7,363.7 279.7,368.4 273.8,372.8 267.9,377.0 261.9,380.9 256.0,384.5 250.1,387.9 244.1,391.1 238.2,394.0 232.3,396.8 226.3,399.3 220.4,401.6 214.5,403.8 208.5,405.8 202.6,407.7 196.7,409.4 190.7,410.9 184.8,412.4 178.9,413.7 172.9,414.9 167.0,416.1 161.1,417.1 155.1,418.0 149.2,418.9 143.3,419.7 137.3,420.4 131.4,421.1 125.5,421.7 119.5,422.2 113.6,422.7 107.7,423.2 101.7,423.6 95.8,424.0 89.9,424.3 83.9,424.7 78.0,425.0" fill="#cce3fd" opacity="0.7"/>
+<path d="M78.0,424.4 L83.9,424.1 L89.9,423.7 L95.8,423.3 L101.7,422.9 L107.7,422.4 L113.6,421.8 L119.5,421.2 L125.5,420.6 L131.4,419.9 L137.3,419.1 L143.3,418.3 L149.2,417.3 L155.1,416.3 L161.1,415.2 L167.0,414.1 L172.9,412.8 L178.9,411.3 L184.8,409.8 L190.7,408.1 L196.7,406.3 L202.6,404.4 L208.5,402.2 L214.5,399.9 L220.4,397.5 L226.3,394.8 L232.3,391.9 L238.2,388.8 L244.1,385.4 L250.1,381.9 L256.0,378.0 L261.9,374.0 L267.9,369.6 L273.8,365.0 L279.7,360.1 L285.7,355.0 L291.6,349.5 L297.5,343.8 L303.5,337.8 L309.4,331.6 L315.3,325.1" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M552.7,113.0 L558.6,111.5 L564.5,110.2 L570.5,109.0 L576.4,107.9 L582.3,106.9 L588.3,105.9 L594.2,105.1 L600.1,104.3 L606.1,103.6 L612.0,102.9 L617.9,102.3 L623.9,101.7 L629.8,101.2 L635.7,100.8 L641.7,100.4 L647.6,100.0 L653.5,99.6 L659.5,99.3 L665.4,99.0 L671.3,98.8 L677.3,98.5 L683.2,98.3 L689.1,98.1 L695.1,97.9 L701.0,97.7 L706.9,97.6 L712.9,97.4 L718.8,97.3 L724.7,97.2 L730.7,97.1 L736.6,97.0 L742.5,96.9 L748.5,96.8 L754.4,96.8 L760.3,96.7 L766.3,96.6 L772.2,96.6 L778.1,96.5 L784.1,96.5 L790.0,96.4" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M315.3,325.1 L321.3,318.4 L327.2,311.4 L333.1,304.3 L339.1,297.0 L345.0,289.5 L350.9,282.0 L356.9,274.3 L362.8,266.6 L368.7,258.9 L374.7,251.2 L380.6,243.5 L386.5,235.9 L392.5,228.5 L398.4,221.1 L404.3,214.0 L410.3,207.0 L416.2,200.2 L422.1,193.7 L428.1,187.4 L434.0,181.4 L439.9,175.6 L445.9,170.1 L451.8,164.9 L457.7,159.9 L463.7,155.3 L469.6,150.9 L475.5,146.7 L481.5,142.9 L487.4,139.2 L493.3,135.9 L499.3,132.7 L505.2,129.8 L511.1,127.1 L517.1,124.5 L523.0,122.2 L528.9,120.0 L534.9,118.0 L540.8,116.2 L546.7,114.5 L552.7,113.0" fill="none" stroke="#257de0" stroke-width="2"/>
+<line x1="387.1" x2="387.1" y1="96" y2="428" stroke="#666666" stroke-width="1"/>
+<rect x="390.1" y="381" width="190" height="32" fill="#ffffff" opacity="0.9"/>
+<text x="393.1" y="394" font-size="11" fill="#666666">liar's model 12 months newer:</text>
+<text x="393.1" y="408" font-size="11" fill="#666666">58% accuracy (from the fit)</text>
 <g>
-<title>gen1-large (honest) vs gen1-large (liar): 79% correct, n=160, 95% CI 72%-85%</title>
-<line x1="434.0" x2="434.0" y1="187.5" y2="146.1" stroke="#1757ac" stroke-width="2"/>
-<circle cx="434.0" cy="164.5" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen1-large (honest) vs gen1-large (liar): 69% correct, n=160, 95% CI 62%-76%</title>
+<line x1="434.0" x2="434.0" y1="222.7" y2="175.7" stroke="#1757ac" stroke-width="2"/>
+<circle cx="434.0" cy="197.7" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen1-large (honest) vs gen1-small (liar): 91% correct, n=160, 95% CI 85%-94%</title>
-<line x1="507.6" x2="507.6" y1="145.4" y2="115.1" stroke="#1757ac" stroke-width="2"/>
-<circle cx="507.6" cy="127.1" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen1-large (honest) vs gen1-small (liar): 92% correct, n=160, 95% CI 87%-95%</title>
+<line x1="501.3" x2="501.3" y1="140.5" y2="112.0" stroke="#1757ac" stroke-width="2"/>
+<circle cx="501.3" cy="123.0" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen1-large (honest) vs gen2-large (liar): 56% correct, n=160, 95% CI 49%-64%</title>
-<line x1="388.9" x2="388.9" y1="267.0" y2="216.5" stroke="#1757ac" stroke-width="2"/>
-<circle cx="388.9" cy="241.2" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen1-large (honest) vs gen2-large (liar): 60% correct, n=160, 95% CI 52%-67%</title>
+<line x1="382.6" x2="382.6" y1="254.5" y2="204.7" stroke="#1757ac" stroke-width="2"/>
+<circle cx="382.6" cy="228.8" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen1-large (honest) vs gen2-small (liar): 82% correct, n=160, 95% CI 75%-87%</title>
-<line x1="455.7" x2="455.7" y1="178.4" y2="138.9" stroke="#1757ac" stroke-width="2"/>
-<circle cx="455.7" cy="156.2" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen1-large (honest) vs gen2-small (liar): 78% correct, n=160, 95% CI 70%-83%</title>
+<line x1="459.0" x2="459.0" y1="194.2" y2="151.5" stroke="#1757ac" stroke-width="2"/>
+<circle cx="459.0" cy="170.7" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen1-small (honest) vs gen1-large (liar): 46% correct, n=160, 95% CI 39%-54%</title>
-<line x1="360.4" x2="360.4" y1="299.5" y2="248.8" stroke="#1757ac" stroke-width="2"/>
-<circle cx="360.4" cy="274.4" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen1-small (honest) vs gen1-large (liar): 54% correct, n=160, 95% CI 46%-61%</title>
+<line x1="366.7" x2="366.7" y1="275.2" y2="224.5" stroke="#1757ac" stroke-width="2"/>
+<circle cx="366.7" cy="249.6" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen1-small (honest) vs gen1-small (liar): 75% correct, n=160, 95% CI 68%-81%</title>
-<line x1="434.0" x2="434.0" y1="203.0" y2="158.8" stroke="#1757ac" stroke-width="2"/>
-<circle cx="434.0" cy="179.0" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen1-small (honest) vs gen1-small (liar): 76% correct, n=160, 95% CI 68%-82%</title>
+<line x1="434.0" x2="434.0" y1="200.8" y2="157.0" stroke="#1757ac" stroke-width="2"/>
+<circle cx="434.0" cy="176.9" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen1-small (honest) vs gen2-large (liar): 28% correct, n=160, 95% CI 21%-35%</title>
-<line x1="315.3" x2="315.3" y1="357.7" y2="312.2" stroke="#1757ac" stroke-width="2"/>
-<circle cx="315.3" cy="336.7" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen1-small (honest) vs gen2-large (liar): 31% correct, n=160, 95% CI 25%-39%</title>
+<line x1="315.3" x2="315.3" y1="346.4" y2="299.2" stroke="#1757ac" stroke-width="2"/>
+<circle cx="315.3" cy="324.2" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen1-small (honest) vs gen2-small (liar): 59% correct, n=160, 95% CI 51%-66%</title>
-<line x1="382.1" x2="382.1" y1="258.7" y2="208.6" stroke="#1757ac" stroke-width="2"/>
-<circle cx="382.1" cy="232.9" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen1-small (honest) vs gen2-small (liar): 57% correct, n=160, 95% CI 50%-65%</title>
+<line x1="391.7" x2="391.7" y1="262.8" y2="212.5" stroke="#1757ac" stroke-width="2"/>
+<circle cx="391.7" cy="237.1" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen2-large (honest) vs gen1-large (liar): 86% correct, n=160, 95% CI 80%-91%</title>
-<line x1="479.1" x2="479.1" y1="162.2" y2="126.7" stroke="#1757ac" stroke-width="2"/>
-<circle cx="479.1" cy="141.6" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen2-large (honest) vs gen1-large (liar): 88% correct, n=160, 95% CI 81%-92%</title>
+<line x1="485.4" x2="485.4" y1="157.5" y2="123.4" stroke="#1757ac" stroke-width="2"/>
+<circle cx="485.4" cy="137.5" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen2-large (honest) vs gen1-small (liar): 97% correct, n=160, 95% CI 93%-99%</title>
-<line x1="552.7" x2="552.7" y1="119.6" y2="100.5" stroke="#1757ac" stroke-width="2"/>
-<circle cx="552.7" cy="106.4" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen2-large (honest) vs gen1-small (liar): 94% correct, n=160, 95% CI 90%-97%</title>
+<line x1="552.7" x2="552.7" y1="130.3" y2="105.9" stroke="#1757ac" stroke-width="2"/>
+<circle cx="552.7" cy="114.7" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen2-large (honest) vs gen2-large (liar): 72% correct, n=160, 95% CI 65%-79%</title>
-<line x1="434.0" x2="434.0" y1="211.8" y2="166.3" stroke="#1757ac" stroke-width="2"/>
-<circle cx="434.0" cy="187.3" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen2-large (honest) vs gen2-large (liar): 81% correct, n=160, 95% CI 74%-86%</title>
+<line x1="434.0" x2="434.0" y1="182.9" y2="142.5" stroke="#1757ac" stroke-width="2"/>
+<circle cx="434.0" cy="160.3" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen2-large (honest) vs gen2-small (liar): 90% correct, n=160, 95% CI 84%-94%</title>
-<line x1="500.8" x2="500.8" y1="147.9" y2="116.7" stroke="#1757ac" stroke-width="2"/>
-<circle cx="500.8" cy="129.2" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen2-large (honest) vs gen2-small (liar): 91% correct, n=160, 95% CI 86%-95%</title>
+<line x1="510.3" x2="510.3" y1="143.0" y2="113.5" stroke="#1757ac" stroke-width="2"/>
+<circle cx="510.3" cy="125.1" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen2-small (honest) vs gen1-large (liar): 65% correct, n=160, 95% CI 57%-72%</title>
-<line x1="412.3" x2="412.3" y1="237.6" y2="189.1" stroke="#1757ac" stroke-width="2"/>
-<circle cx="412.3" cy="212.2" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen2-small (honest) vs gen1-large (liar): 64% correct, n=160, 95% CI 57%-71%</title>
+<line x1="409.0" x2="409.0" y1="239.8" y2="191.0" stroke="#1757ac" stroke-width="2"/>
+<circle cx="409.0" cy="214.3" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen2-small (honest) vs gen1-small (liar): 93% correct, n=160, 95% CI 88%-96%</title>
-<line x1="485.9" x2="485.9" y1="135.5" y2="108.9" stroke="#1757ac" stroke-width="2"/>
-<circle cx="485.9" cy="118.8" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen2-small (honest) vs gen1-small (liar): 84% correct, n=160, 95% CI 78%-89%</title>
+<line x1="476.3" x2="476.3" y1="169.2" y2="131.9" stroke="#1757ac" stroke-width="2"/>
+<circle cx="476.3" cy="147.9" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen2-small (honest) vs gen2-large (liar): 49% correct, n=160, 95% CI 42%-57%</title>
-<line x1="367.2" x2="367.2" y1="289.4" y2="238.6" stroke="#1757ac" stroke-width="2"/>
-<circle cx="367.2" cy="264.1" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen2-small (honest) vs gen2-large (liar): 44% correct, n=160, 95% CI 36%-51%</title>
+<line x1="357.7" x2="357.7" y1="307.5" y2="257.0" stroke="#1757ac" stroke-width="2"/>
+<circle cx="357.7" cy="282.8" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>gen2-small (honest) vs gen2-small (liar): 79% correct, n=160, 95% CI 72%-85%</title>
-<line x1="434.0" x2="434.0" y1="187.5" y2="146.1" stroke="#1757ac" stroke-width="2"/>
-<circle cx="434.0" cy="164.5" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<title>gen2-small (honest) vs gen2-small (liar): 71% correct, n=160, 95% CI 64%-78%</title>
+<line x1="434.0" x2="434.0" y1="216.2" y2="170.0" stroke="#1757ac" stroke-width="2"/>
+<circle cx="434.0" cy="191.4" r="5" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
 </g>
 <text x="790" y="494" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
 </svg>

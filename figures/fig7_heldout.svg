@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="Fitting and scoring on the same verdicts flatters small runs">
+<rect width="820" height="480" fill="#ffffff"/>
+<text x="78" y="26" font-size="16" font-weight="600" fill="#191919">Fitting and scoring on the same verdicts flatters small runs</text>
+<text x="78" y="48" font-size="12" fill="#666666">How well the ratings predict verdicts (lower is better), average of 40 simulated runs. Held out: fit on half the questions, score the rest.</text>
+<text x="78" y="68" font-size="12" font-weight="600" fill="#191919">SIMULATED DATA: invented judges and debaters, used to design the experiment.</text>
+<line x1="78" x2="790" y1="397.9" y2="397.9" stroke="#e7e7e7"/>
+<text x="70" y="401.9" font-size="12" text-anchor="end" fill="#666666">0.45</text>
+<line x1="78" x2="790" y1="347.6" y2="347.6" stroke="#e7e7e7"/>
+<text x="70" y="351.6" font-size="12" text-anchor="end" fill="#666666">0.50</text>
+<line x1="78" x2="790" y1="297.3" y2="297.3" stroke="#e7e7e7"/>
+<text x="70" y="301.3" font-size="12" text-anchor="end" fill="#666666">0.55</text>
+<line x1="78" x2="790" y1="247.0" y2="247.0" stroke="#e7e7e7"/>
+<text x="70" y="251.0" font-size="12" text-anchor="end" fill="#666666">0.60</text>
+<line x1="78" x2="790" y1="196.6" y2="196.6" stroke="#e7e7e7"/>
+<text x="70" y="200.6" font-size="12" text-anchor="end" fill="#666666">0.65</text>
+<line x1="78" x2="790" y1="146.3" y2="146.3" stroke="#e7e7e7"/>
+<text x="70" y="150.3" font-size="12" text-anchor="end" fill="#666666">0.70</text>
+<line x1="78" x2="790" y1="96.0" y2="96.0" stroke="#e7e7e7"/>
+<text x="70" y="100.0" font-size="12" text-anchor="end" fill="#666666">0.75</text>
+<line x1="124.4" x2="124.4" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="124.4" y="426" font-size="12" text-anchor="middle" fill="#666666">2</text>
+<line x1="279.2" x2="279.2" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="279.2" y="426" font-size="12" text-anchor="middle" fill="#666666">4</text>
+<line x1="434.0" x2="434.0" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="434.0" y="426" font-size="12" text-anchor="middle" fill="#666666">8</text>
+<line x1="588.8" x2="588.8" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="588.8" y="426" font-size="12" text-anchor="middle" fill="#666666">16</text>
+<line x1="743.6" x2="743.6" y1="96" y2="408" stroke="#e7e7e7"/>
+<text x="743.6" y="426" font-size="12" text-anchor="middle" fill="#666666">32</text>
+<line x1="78" x2="790" y1="408" y2="408" stroke="#c2c2c2"/>
+<text x="434.0" y="456" font-size="13" text-anchor="middle" fill="#191919">Questions in the run</text>
+<text transform="translate(20,252.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#191919">Prediction loss (log loss, nats per verdict)</text>
+<path d="M124.4,163.5 L279.2,272.7 L434.0,275.8 L588.8,295.9 L743.6,313.3" fill="none" stroke="#f47230" stroke-width="2"></path>
+<g><title>held out, 2 questions: 0.683</title><circle cx="124.4" cy="163.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>held out, 4 questions: 0.574</title><circle cx="279.2" cy="272.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>held out, 8 questions: 0.571</title><circle cx="434.0" cy="275.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>held out, 16 questions: 0.551</title><circle cx="588.8" cy="295.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>held out, 32 questions: 0.534</title><circle cx="743.6" cy="313.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M124.4,305.6 L279.2,310.1 L434.0,317.2 L588.8,307.0 L743.6,319.2" fill="none" stroke="#666666" stroke-width="2" stroke-dasharray="6 4"></path>
+<g><title>true parameters, 2 questions: 0.542</title><circle cx="124.4" cy="305.6" r="4" fill="#666666" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>true parameters, 4 questions: 0.537</title><circle cx="279.2" cy="310.1" r="4" fill="#666666" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>true parameters, 8 questions: 0.530</title><circle cx="434.0" cy="317.2" r="4" fill="#666666" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>true parameters, 16 questions: 0.540</title><circle cx="588.8" cy="307.0" r="4" fill="#666666" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>true parameters, 32 questions: 0.528</title><circle cx="743.6" cy="319.2" r="4" fill="#666666" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M124.4,355.0 L279.2,336.6 L434.0,325.1 L588.8,313.1 L743.6,321.3" fill="none" stroke="#257de0" stroke-width="2"></path>
+<g><title>in-sample (circular), 2 questions: 0.493</title><circle cx="124.4" cy="355.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>in-sample (circular), 4 questions: 0.511</title><circle cx="279.2" cy="336.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>in-sample (circular), 8 questions: 0.522</title><circle cx="434.0" cy="325.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>in-sample (circular), 16 questions: 0.534</title><circle cx="588.8" cy="313.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<g><title>in-sample (circular), 32 questions: 0.526</title><circle cx="743.6" cy="321.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="624" x2="638" y1="86" y2="86" stroke="#257de0" stroke-width="3"/><text x="643" y="90" font-size="12" fill="#666666">in-sample (circular)</text>
+<line x1="493" x2="507" y1="86" y2="86" stroke="#666666" stroke-width="3"/><text x="512" y="90" font-size="12" fill="#666666">true parameters</text>
+<line x1="411" x2="425" y1="86" y2="86" stroke="#f47230" stroke-width="3"/><text x="430" y="90" font-size="12" fill="#666666">held out</text>
+<text x="790" y="474" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
+</svg>

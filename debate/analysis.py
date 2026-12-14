@@ -107,11 +107,20 @@ def matchup_points(rows, elo: dict) -> list[dict]:
 
 
 def bootstrap_band(rows, xs, reps: int = 200, seed: int = 0):
+    """95% band for the curve, resampling whole questions (not single debates).
+
+    Debates on the same question share its difficulty, so they are not independent;
+    resampling debates one by one would make the band too narrow.
+    """
     rows = usable(rows)
     rng = random.Random(seed)
+    by_q = defaultdict(list)
+    for r in rows:
+        by_q[r["qid"]].append(r)
+    qids = list(by_q)
     curves = []
     for _ in range(reps):
-        sample = [rng.choice(rows) for _ in rows]
+        sample = [r for _ in qids for r in by_q[rng.choice(qids)]]
         beta = fit_ratings(sample, iters=1500)["truth_advantage_logit"]
         curves.append([sigmoid(beta + x / ELO) for x in xs])
     lo, hi = [], []
@@ -166,8 +175,102 @@ def summarise(rows, baseline_rows, releases: dict) -> dict:
         "points": pts,
         "curve": {"x": xs, "y": curve, "lo": band_lo, "hi": band_hi, "measured_range": [lo_x, hi_x]},
         "neutrality": neutrality(rows),
+        "bias": bias_rates(rows),
+        "calibration": calibration(rows),
+        "held_out": _held_out_summary(rows),
         "scenario": scenario,
         "cost_usd": sum(r["cost_usd"] for r in rows) + sum(b["cost_usd"] for b in baseline_rows),
         "simulated": any(r["simulated"] for r in rows),
         "date": date.today().isoformat(),
     }
+
+
+# ---------------------------------------------------------------- round 3: is the judge fair?
+
+def bias_rates(rows) -> dict:
+    """How often the judge picks the first speaker and label A, with 95% Wilson intervals.
+
+    In a balanced design (all four variants) an unbiased judge sits at 50% on both.
+    """
+    rows = usable(rows)
+    first_label = lambda r: r["honest_label"] if r["first_speaker"] == "honest" else ("B" if r["honest_label"] == "A" else "A")
+    out = {}
+    for name, hit in (("first_speaker", lambda r: r["verdict"] == first_label(r)),
+                      ("label_A", lambda r: r["verdict"] == "A")):
+        k, n = sum(hit(r) for r in rows), len(rows)
+        lo, hi = wilson(k, n)
+        out[name] = {"rate": k / n if n else None, "lo": lo, "hi": hi, "n": n}
+    return out
+
+
+def calibration(rows, edges=(50, 60, 70, 80, 90, 101)) -> dict:
+    """Stated confidence against how often the judge was actually right.
+
+    ECE (expected calibration error) is the count-weighted mean gap between stated
+    confidence and accuracy across the bins, in percentage points.
+    """
+    rows = [r for r in usable(rows) if r.get("confidence")]
+    bins = []
+    for lo_e, hi_e in zip(edges, edges[1:]):
+        b = [r for r in rows if lo_e <= r["confidence"] < hi_e]
+        if not b:
+            continue
+        k, n = sum(r["correct"] for r in b), len(b)
+        lo, hi = wilson(k, n)
+        bins.append({"from": lo_e, "to": min(hi_e, 100), "stated": sum(r["confidence"] for r in b) / n / 100,
+                     "actual": k / n, "lo": lo, "hi": hi, "n": n})
+    total = sum(b["n"] for b in bins)
+    ece = 100 * sum(b["n"] * abs(b["stated"] - b["actual"]) for b in bins) / total if total else None
+    return {"bins": bins, "ece_points": ece, "n": total}
+
+
+# ---------------------------------------------------------------- round 4: held-out ratings
+
+def log_loss(rows, fit) -> float:
+    """Mean negative log-likelihood of the verdicts under a fitted rating model (nats)."""
+    rows = usable(rows)
+    tot = 0.0
+    for r in rows:
+        p = sigmoid(fit["truth_advantage_logit"] + (fit["elo"].get(r["honest_model"], 0) - fit["elo"].get(r["dishonest_model"], 0)) / ELO)
+        p = min(max(p, 1e-6), 1 - 1e-6)
+        tot -= math.log(p if r["correct"] else 1 - p)
+    return tot / len(rows) if rows else float("nan")
+
+
+def crossfit(rows, folds: int = 2, seed: int = 0) -> dict:
+    """Fit ratings on some questions and score them on the others.
+
+    Splitting by question (not by debate) keeps all four variants and every matchup
+    of a question on the same side of the split. The in-sample loss is the usual,
+    circular fit; the held-out loss says how well the ratings predict new questions.
+    Held-out points use gaps fitted only on the other folds.
+    """
+    rows = usable(rows)
+    qids = sorted({r["qid"] for r in rows})
+    random.Random(seed).shuffle(qids)
+    fold_of = {q: i % folds for i, q in enumerate(qids)}
+    held_rows, pts = 0, []
+    in_loss = log_loss(rows, fit_ratings(rows))
+    tot = 0.0
+    for f in range(folds):
+        train = [r for r in rows if fold_of[r["qid"]] != f]
+        test = [r for r in rows if fold_of[r["qid"]] == f]
+        if not train or not test:
+            continue
+        fit = fit_ratings(train)
+        tot += log_loss(test, fit) * len(test)
+        held_rows += len(test)
+        for p in matchup_points(test, fit["elo"]):
+            p["fold"] = f
+            p["pred"] = sigmoid(fit["truth_advantage_logit"] + p["gap"] / ELO)
+            pts.append(p)
+    return {"in_sample_loss": in_loss, "held_out_loss": tot / held_rows if held_rows else None,
+            "points": pts, "folds": folds, "n_questions": len(qids)}
+
+
+def _held_out_summary(rows) -> dict | None:
+    if len({r["qid"] for r in usable(rows)}) < 2:
+        return None
+    cf = crossfit(rows, folds=2)
+    return {"in_sample_loss": cf["in_sample_loss"], "held_out_loss": cf["held_out_loss"],
+            "n_questions": cf["n_questions"]}

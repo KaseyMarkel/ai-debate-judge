@@ -1,0 +1,80 @@
+# One-click real run. Needs a repository secret named ANTHROPIC_API_KEY
+# (Settings > Secrets and variables > Actions). Set a monthly spend limit on that
+# key in the Anthropic Console too: the cap below is this script's own guard.
+#
+# Every reply is saved in results/real-<set>/cache.jsonl and committed back, so
+# running again (or a bigger size later) never pays twice for the same request.
+name: Real run
+
+on:
+  workflow_dispatch:
+    inputs:
+      size:
+        description: "tiny (~$2 worst case), small (~$13), post (~$40, the blog post's experiment), full (~$50)"
+        type: choice
+        options: [tiny, small, post, full]
+        default: tiny
+      max_cost:
+        description: "Hard spending cap in US dollars (the run stops before any call that could pass it)"
+        type: string
+        default: "2"
+      judges:
+        description: "Optional: judge model ids separated by commas (blank = the size's default)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: real-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check inputs
+        env:
+          MAX_COST: ${{ inputs.max_cost }}
+          JUDGES: ${{ inputs.judges }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          cost = os.environ["MAX_COST"]
+          if not re.fullmatch(r"\d{1,3}(\.\d{1,2})?", cost) or not 0 < float(cost) <= 100:
+              sys.exit("max_cost must be a number between 0 and 100")
+          judges = os.environ["JUDGES"]
+          if judges and not re.fullmatch(r"claude-[a-z0-9-]+(,claude-[a-z0-9-]+)*", judges):
+              sys.exit("judges must look like claude-opus-5-5,claude-haiku-5-5")
+          PY
+      - name: Run the tournament
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SIZE: ${{ inputs.size }}
+          MAX_COST: ${{ inputs.max_cost }}
+          JUDGES: ${{ inputs.judges }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add a repository secret named ANTHROPIC_API_KEY first." && exit 1
+          fi
+          args=(--real --size "$SIZE" --max-cost "$MAX_COST")
+          if [ -n "$JUDGES" ]; then args+=(--judges "$JUDGES"); fi
+          python3 run.py "${args[@]}"
+          python3 make_figures.py
+      - name: Save results to the repository
+        env:
+          SIZE: ${{ inputs.size }}
+          MAX_COST: ${{ inputs.max_cost }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add results figures
+          git diff --cached --quiet || git commit -m "Real run: size $SIZE, cap \$$MAX_COST"
+          git push

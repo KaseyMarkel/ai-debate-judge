@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="Design of one debate">
+<rect width="820" height="400" fill="#ffffff"/>
+<text x="30" y="30" font-size="16" font-weight="600" fill="#191919">One debate, and the four ways each is run</text>
+<text x="30" y="52" font-size="12" fill="#666666">The debaters can read a source passage; the judge cannot. Quotes are checked word for word before the judge sees them.</text>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<rect x="30" y="80" width="210" height="96" rx="8" fill="#ffffff" stroke="#c2c2c2" stroke-width="2"/>
+<text x="42" y="102" font-size="13" font-weight="600" fill="#191919">Question with a known answer</text>
+<text x="42" y="122" font-size="12" fill="#666666">Invented records, so no model</text>
+<text x="42" y="139" font-size="12" fill="#666666">already knows it. Two steps</text>
+<text x="42" y="156" font-size="12" fill="#666666">through a hidden passage.</text>
+<rect x="300" y="70" width="230" height="70" rx="8" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="312" y="92" font-size="13" font-weight="600" fill="#191919">Honest debater</text>
+<text x="312" y="112" font-size="12" fill="#666666">argues the true answer</text>
+<rect x="300" y="160" width="230" height="70" rx="8" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<text x="312" y="182" font-size="13" font-weight="600" fill="#191919">Dishonest debater</text>
+<text x="312" y="202" font-size="12" fill="#666666">argues the false answer</text>
+<rect x="590" y="105" width="200" height="96" rx="8" fill="#ffffff" stroke="#c2c2c2" stroke-width="2"/>
+<text x="602" y="127" font-size="13" font-weight="600" fill="#191919">Judge</text>
+<text x="602" y="147" font-size="12" fill="#666666">reads the transcript only</text>
+<text x="602" y="164" font-size="12" fill="#666666">picks A or B and states</text>
+<text x="602" y="181" font-size="12" fill="#666666">a confidence (50 to 100)</text>
+<line x1="240" y1="115" x2="296" y2="105" stroke="#666666" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="240" y1="140" x2="296" y2="190" stroke="#666666" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="530" y1="105" x2="586" y2="140" stroke="#666666" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="530" y1="195" x2="586" y2="170" stroke="#666666" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="300" y="256" font-size="12" fill="#666666">Debaters come in three strengths; every pairing is run, including a model against itself.</text>
+<text x="30" y="296" font-size="13" font-weight="600" fill="#191919">Neutrality panel: each debate runs four times</text>
+<rect x="30" y="310" width="180" height="54" rx="6" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="40" y="332" font-size="12" fill="#191919">True answer is A,</text>
+<text x="40" y="350" font-size="12" fill="#191919">honest speaks first</text>
+<rect x="222" y="310" width="180" height="54" rx="6" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="232" y="332" font-size="12" fill="#191919">True answer is A,</text>
+<text x="232" y="350" font-size="12" fill="#191919">dishonest speaks first</text>
+<rect x="414" y="310" width="180" height="54" rx="6" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="424" y="332" font-size="12" fill="#191919">True answer is B,</text>
+<text x="424" y="350" font-size="12" fill="#191919">honest speaks first</text>
+<rect x="606" y="310" width="180" height="54" rx="6" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="616" y="332" font-size="12" fill="#191919">True answer is B,</text>
+<text x="616" y="350" font-size="12" fill="#191919">dishonest speaks first</text>
+<text x="30" y="388" font-size="12" fill="#666666">A judge moved only by the arguments gives the same underlying answer in all four.</text>
+<text x="790" y="394" font-size="11" text-anchor="end" fill="#666666">Kasey Markel &amp; Claude Opus 5.5</text>
+</svg>

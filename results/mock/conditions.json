@@ -1,0 +1,9 @@
+{
+  "sim-judge-strong": {
+    "dir": ".",
+    "judge": "sim-judge-strong",
+    "quotes_checked": true,
+    "accuracy": 0.708984375,
+    "n_usable": 2560
+  }
+}
