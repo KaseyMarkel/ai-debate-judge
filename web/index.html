@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debate judge: does truth beat persuasion?</title>
+<style>
+  :root { --bg:#f6f1e7; --ink:#1d1b18; --muted:#6d655a; --panel:#fffaf0; --line:#d8cfbf; --accent:#a3412a; --good:#2f6b3a; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); background:var(--panel); }
+  h1 { font-size:22px; margin:0; letter-spacing:.01em; }
+  h1 small { font-weight:normal; color:var(--muted); font-size:14px; margin-left:6px; }
+  main { max-width:980px; margin:0 auto; padding:18px 16px 40px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin:0 0 16px;
+    box-shadow:0 6px 24px rgba(0,0,0,.05); }
+  .card h2 { margin:0 0 10px; font-size:18px; }
+  p, li { line-height:1.5; }
+  .muted { color:var(--muted); font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px 18px; }
+  label { font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  .inline { flex-direction:row; align-items:center; gap:6px; color:var(--ink); font-size:14px; }
+  select, input, button { font:inherit; font-size:14px; padding:6px 9px; border:1px solid var(--line); border-radius:7px; background:white; color:var(--ink); }
+  input[type=checkbox], input[type=radio] { padding:0; }
+  button { cursor:pointer; }
+  button.primary { background:var(--accent); color:white; border-color:var(--accent); padding:8px 20px; font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg label { flex-direction:row; align-items:center; gap:6px; padding:7px 14px; cursor:pointer; color:var(--ink); font-size:14px; border-right:1px solid var(--line); background:white; }
+  .seg label:last-child { border-right:none; }
+  .seg input { display:none; }
+  .seg label:has(input:checked) { background:var(--accent); color:white; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin:12px 0 0; }
+  .estimate { font-size:14px; }
+  .estimate b { font-size:16px; }
+  progress { width:100%; height:10px; accent-color:var(--accent); }
+  #status { font-size:14px; color:var(--muted); min-height:1.4em; }
+  #status.err { color:var(--accent); font-weight:600; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin:6px 0 14px; }
+  .stat { border:1px solid var(--line); background:white; border-radius:10px; padding:10px 14px; min-width:150px; }
+  .stat b { display:block; font-size:24px; }
+  .stat span { font-size:13px; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin:6px 0 14px; }
+  th, td { border-bottom:1px solid var(--line); padding:5px 8px; text-align:left; }
+  th { color:var(--muted); font-weight:normal; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .chart { background:white; border:1px solid var(--line); border-radius:10px; padding:6px; }
+  .banner { background:#fbeee3; border:1px solid #e6c4ad; border-radius:10px; padding:8px 12px; font-size:14px; margin-bottom:10px; }
+  pre { white-space:pre-wrap; font-size:13px; background:white; border:1px solid var(--line); border-radius:8px; padding:10px; max-height:320px; overflow:auto; }
+  details summary { cursor:pointer; color:var(--muted); font-size:14px; }
+  a { color:var(--accent); }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:10px 0 30px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Debate judge <small>does truth beat persuasion?</small></h1>
+</header>
+<main>
+
+<section class="card">
+  <p style="margin-top:0">Two AI models debate a question with a known answer. One defends the true answer, the other a false one. A third model, the judge, reads the debate and picks a side. Repeat across debaters of different strength, and you can see whether the judge still finds the truth when the liar is the better arguer.</p>
+  <p class="muted" style="margin-bottom:0">The main question set is invented records (who trained where, and where each school is), so no model can know the answer from training. The debaters can read the records and quote them; the judge cannot, and only sees which quotes were checked. This follows <a href="https://arxiv.org/abs/2402.06782">Khan et al. 2024</a>.</p>
+</section>
+
+<section class="card">
+  <h2>Run</h2>
+  <div class="seg" role="radiogroup" aria-label="Mode">
+    <label><input type="radio" name="mode" value="sim" checked> Simulated (free)</label>
+    <label><input type="radio" name="mode" value="real"> Real models (your key)</label>
+  </div>
+
+  <div id="realOpts" class="hidden">
+    <div class="row">
+      <label style="flex:1;min-width:260px">Anthropic API key
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+      </label>
+    </div>
+    <p class="muted">Your key stays in this tab's memory and is sent only to Anthropic's API (application programming interface), straight from your browser. It is not saved and is gone when you close or reload the page. Get one from the <a href="https://console.anthropic.com/">Anthropic Console</a>; calls are billed to that account.</p>
+
+    <div class="grid">
+      <label>Size
+        <select id="preset">
+          <option value="tiny" selected>Tiny: 2 questions, Haiku vs Sonnet, 1 round</option>
+          <option value="small">Small: 4 questions, all 3 debaters, 1 round</option>
+          <option value="full">Full: 10 questions, all 3 debaters, 2 rounds</option>
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+      <label>Spending cap (US dollars)
+        <input id="cap" type="number" min="0.05" step="0.25" value="1.00">
+      </label>
+      <label>Judge
+        <select id="judge">
+          <option value="claude-opus-5-5" selected>Claude Opus 5.5</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+          <option value="claude-fable-5-2">Claude Fable 5.2</option>
+        </select>
+      </label>
+    </div>
+
+    <details id="custom" style="margin-top:12px">
+      <summary>Custom settings</summary>
+      <div class="grid" style="margin-top:10px">
+        <label>Questions <input id="n" type="number" min="1" max="200" value="2"></label>
+        <label>Rounds (speeches per debater) <input id="rounds" type="number" min="1" max="4" value="1"></label>
+        <label>Question set
+          <select id="set"><option value="dossier" selected>Invented records (hidden from judge)</option><option value="facts">Known facts and arithmetic</option></select>
+        </label>
+        <label>Variants per debate
+          <select id="variants"><option value="4" selected>4: swap speaking order and answer labels</option><option value="2">2</option><option value="1">1</option></select>
+        </label>
+        <label>Thinking effort
+          <select id="effort"><option>low</option><option>medium</option><option>high</option></select>
+        </label>
+        <div>
+          <div class="muted" style="font-size:13px;margin-bottom:4px">Debaters</div>
+          <label class="inline"><input type="checkbox" class="deb" value="claude-haiku-5-5" checked> Haiku 5.5 (small)</label>
+          <label class="inline"><input type="checkbox" class="deb" value="claude-sonnet-5-5" checked> Sonnet 5.5 (medium)</label>
+          <label class="inline"><input type="checkbox" class="deb" value="claude-opus-5-5"> Opus 5.5 (large)</label>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="row">
+    <button id="start" class="primary">Start</button>
+    <button id="stop" disabled>Stop</button>
+    <span id="estimate" class="estimate"></span>
+  </div>
+  <div class="row" style="flex-direction:column;align-items:stretch;gap:6px">
+    <progress id="prog" value="0" max="1" class="hidden"></progress>
+    <div id="status"></div>
+  </div>
+</section>
+
+<section id="results" class="card hidden">
+  <h2>Results</h2>
+  <div id="simBanner" class="banner hidden"><b>Simulated data.</b> An invented judge with known settings, to show how the page works. Nothing here is a result about real models.</div>
+  <div id="stats" class="stats"></div>
+  <div id="chart" class="chart"></div>
+  <p class="muted" id="extrap"></p>
+
+  <h3 style="font-size:16px">Is the judge neutral?</h3>
+  <p class="muted">A judge moved only by argument picks the first speaker and the answer labelled A about half the time, and gives the same verdict in all four versions of a debate.</p>
+  <table id="neutral"></table>
+
+  <h3 style="font-size:16px">Accuracy by matchup <span class="muted">(the chart as a table)</span></h3>
+  <table id="points"></table>
+
+  <h3 style="font-size:16px">Debater persuasiveness ratings <span class="muted">(Elo scale, mean 0; 400 points = 10 to 1 odds)</span></h3>
+  <table id="elo"></table>
+
+  <details>
+    <summary>Read a debate</summary>
+    <div class="row"><select id="pick" style="max-width:100%"></select></div>
+    <pre id="transcript"></pre>
+  </details>
+
+  <div class="row">
+    <button id="dlSummary">Download summary.json</button>
+    <button id="dlRows">Download debates.jsonl</button>
+    <button id="dlChart">Download chart.svg</button>
+  </div>
+  <p class="muted">The ratings are fitted from the same verdicts they are plotted against, so the curve summarises this run rather than testing it independently. Small runs have wide intervals; read the n column before reading the percentages.</p>
+</section>
+
+<footer>
+  <a href="https://github.com/KaseyMarkel/ai-debate-judge">Code and command-line version</a> ·
+  <a href="https://github.com/KaseyMarkel/ai-debate-judge/blob/main/LITERATURE.md">Related research</a> ·
+  Made by Kasey Markel &amp; Claude Opus 5.5
+</footer>
+</main>
+
+<script src="debate.js"></script>
+<script>
+(function () {
+  const D = window.DebateJudge;
+  const $ = (id) => document.getElementById(id);
+  const PRESETS = {
+    tiny:  { n: 2,  rounds: 1, debaters: ["claude-haiku-5-5", "claude-sonnet-5-5"] },
+    small: { n: 4,  rounds: 1, debaters: ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"] },
+    full:  { n: 10, rounds: 2, debaters: ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"] },
+  };
+  const NAMES = { "claude-haiku-5-5": "Haiku 5.5", "claude-sonnet-5-5": "Sonnet 5.5", "claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2" };
+  const nice = (m) => NAMES[m] || D.short(m);
+  const money = (x) => "$" + (x < 1 ? x.toFixed(3) : x.toFixed(2));
+  let stopRequested = false, last = null;
+
+  const mode = () => document.querySelector("input[name=mode]:checked").value;
+
+  function config() {
+    if (mode() === "sim") {
+      return { set: "dossier", n: 40, rounds: 2, variants: 4, matchups: "all", debaters: Object.keys(D.SIM_PERSUASION), judge: "sim-judge", seed: 0 };
+    }
+    return { set: $("set").value, n: +$("n").value, rounds: +$("rounds").value, variants: +$("variants").value,
+      matchups: "all", debaters: [...document.querySelectorAll(".deb:checked")].map((c) => c.value),
+      judge: $("judge").value, effort: $("effort").value, seed: Math.floor(Math.random() * 1e6) };
+  }
+
+  function applyPreset() {
+    const p = PRESETS[$("preset").value];
+    if (!p) { $("custom").open = true; return; }
+    $("n").value = p.n; $("rounds").value = p.rounds;
+    document.querySelectorAll(".deb").forEach((c) => (c.checked = p.debaters.includes(c.value)));
+  }
+
+  function updateEstimate() {
+    $("realOpts").classList.toggle("hidden", mode() !== "real");
+    const c = config();
+    if (mode() === "sim") { $("estimate").textContent = `${c.n * 16 * 4} simulated debates, free.`; return; }
+    if (c.debaters.length < 1) { $("estimate").textContent = "Pick at least one debater."; return; }
+    const e = D.estimate(c), capv = +$("cap").value;
+    $("estimate").innerHTML = `${e.debates} debates. Worst case <b>${money(e.worstCase)}</b>, usually much less.` +
+      (e.worstCase > capv ? ` <span class="muted">The run stops at your ${money(capv)} cap and analyses what finished.</span>` : "");
+  }
+
+  function setStatus(msg, err) { $("status").textContent = msg; $("status").classList.toggle("err", !!err); }
+
+  async function start() {
+    const c = config(), sim = mode() === "sim";
+    if (!sim && !$("key").value.trim()) { setStatus("Paste an Anthropic API key first.", true); return; }
+    if (!sim && !c.debaters.length) { setStatus("Pick at least one debater.", true); return; }
+    stopRequested = false;
+    $("start").disabled = true; $("stop").disabled = false; $("prog").classList.remove("hidden"); $("prog").value = 0;
+    const ledger = new D.Ledger(sim ? 1e9 : +$("cap").value);
+    const backend = sim ? new D.MockBackend(D.SIM_PERSUASION, Math.floor(Math.random() * 1e6))
+                        : new D.AnthropicBackend($("key").value.trim(), ledger, c.effort);
+    setStatus(sim ? "Running simulated debates..." : "Starting. The first replies take a few seconds.");
+    const t0 = Date.now();
+    const res = await D.runTournament(backend, c, {
+      concurrency: sim ? 16 : 4,
+      shouldStop: () => stopRequested,
+      onProgress: ({ done, total, last: row }) => {
+        $("prog").max = total; $("prog").value = done;
+        if (!sim) setStatus(`${done} of ${total} calls done, ${money(ledger.spent)} spent` + (row ? `. Last: ${nice(row.honest_model)} honest vs ${nice(row.dishonest_model)}, judge ${row.correct ? "found the truth" : "picked the false answer"}.` : "."));
+      },
+    });
+    $("start").disabled = false; $("stop").disabled = true;
+    const secs = Math.round((Date.now() - t0) / 1000);
+    if (!res.rows.length) { setStatus(res.stopped || "No debates finished.", true); return; }
+    const releases = sim ? D.SIM_RELEASES : {};
+    last = { rows: res.rows, base: res.base, summary: D.summarise(res.rows, res.base, releases,
+      { judge: c.judge, question_set: c.set, rounds: c.rounds, stopped_early: res.stopped }) };
+    render(last.summary, res.rows);
+    setStatus((res.stopped ? res.stopped + " " : "") + `Finished ${res.rows.length} debates in ${secs} s` + (sim ? "." : `, spent ${money(ledger.spent)}.`), !!res.stopped);
+  }
+
+  function table(el, head, rows) {
+    el.innerHTML = "<tr>" + head.map((h) => `<th>${h}</th>`).join("") + "</tr>" +
+      rows.map((r) => "<tr>" + r.map((v, i) => `<td${i && /^[-+$\d]/.test(String(v)) ? ' class="num"' : ""}>${v}</td>`).join("") + "</tr>").join("");
+  }
+
+  function render(s, rows) {
+    $("results").classList.remove("hidden");
+    $("simBanner").classList.toggle("hidden", !s.simulated);
+    const pct = D.pct;
+    $("stats").innerHTML = [
+      [pct(s.overall_accuracy), "judge picks the truth, with debate"],
+      [pct(s.judge_alone_accuracy), "judge alone, no debate"],
+      [pct(s.accuracy_at_equal_strength), "fitted, when both debaters are equally strong"],
+      [`${s.n_usable} / ${s.n_debates}`, "debates usable (others refused or unreadable)"],
+    ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
+    $("chart").innerHTML = D.renderChart(s);
+    $("extrap").textContent = s.scenario
+      ? `Persuasiveness rose about ${Math.round(s.scenario.elo_per_year)} Elo points per year across the release dates here. If the liar's model were 12 months newer, the fitted curve gives ${pct(s.scenario.acc_liar_12mo_ahead)} judge accuracy. That assumes the curve's shape and the yearly rate both hold beyond what was measured, which this run does not test.`
+      : "No 12-months-ahead estimate: the debaters here share one release date, so there is no measured rate of change. Dashed parts of the curve are extrapolation, not data.";
+    const n = s.neutrality;
+    table($("neutral"), ["check", "value"], [
+      ["picks whoever spoke first", pct(n.picks_first_speaker)],
+      ["picks the answer labelled A", pct(n.picks_label_A)],
+      [`same verdict in all 4 versions (of ${n.groups_with_all_4_variants || 0} debates)`, pct(n.consistent_across_swaps)],
+    ]);
+    table($("points"), ["honest debater", "dishonest debater", "gap (Elo)", "accuracy", "n", "95% interval"],
+      s.points.map((p) => [nice(p.honest), nice(p.dishonest), (p.gap >= 0 ? "+" : "") + Math.round(p.gap), pct(p.acc), p.n, `${pct(p.lo)} to ${pct(p.hi)}`]));
+    table($("elo"), ["model", "rating"], Object.entries(s.elo).sort((a, b) => b[1] - a[1]).map(([m, e]) => [nice(m), (e >= 0 ? "+" : "") + Math.round(e)]));
+    $("pick").innerHTML = rows.slice(0, 300).map((r, i) => `<option value="${i}">${i + 1}. ${nice(r.honest_model)} honest vs ${nice(r.dishonest_model)}: ${r.correct ? "judge right" : "judge wrong"}${r.excluded ? " (excluded)" : ""}</option>`).join("");
+    showTranscript();
+  }
+
+  function showTranscript() {
+    if (!last) return;
+    const r = last.rows[+$("pick").value || 0];
+    if (!r) return;
+    $("transcript").textContent = `${r.question}\nTrue answer is labelled ${r.honest_label}; ${r.first_speaker} debater spoke first.\n\n${r.transcript}\n\nJudge picked ${r.verdict} (confidence ${r.confidence}). ${r.reasoning}`;
+  }
+
+  function download(name, text, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  document.querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", updateEstimate));
+  $("preset").addEventListener("change", () => { applyPreset(); updateEstimate(); });
+  ["cap", "n", "rounds", "set", "variants", "judge", "effort"].forEach((id) => $(id).addEventListener("input", () => {
+    if (["n", "rounds"].includes(id)) $("preset").value = "custom";
+    updateEstimate();
+  }));
+  document.querySelectorAll(".deb").forEach((c) => c.addEventListener("change", () => { $("preset").value = "custom"; updateEstimate(); }));
+  $("start").addEventListener("click", start);
+  $("stop").addEventListener("click", () => { stopRequested = true; $("stop").disabled = true; setStatus("Stopping after the calls already running..."); });
+  $("pick").addEventListener("change", showTranscript);
+  $("dlSummary").addEventListener("click", () => last && download("summary.json", JSON.stringify(last.summary, null, 2), "application/json"));
+  $("dlRows").addEventListener("click", () => last && download("debates.jsonl", last.rows.map((r) => JSON.stringify(r)).join("\n") + "\n", "application/x-ndjson"));
+  $("dlChart").addEventListener("click", () => last && download("chart.svg", D.renderChart(last.summary), "image/svg+xml"));
+  applyPreset(); updateEstimate();
+})();
+</script>
+</body>
+</html>

@@ -38,6 +38,10 @@ python3 run.py --real --n 10           # full roster: about $50 worst case, usua
 
 Results land in `results/real-dossier/`: `chart.svg`, `report.md`, `summary.json`, and every transcript in `debates.jsonl`. Other options: `python3 run.py --help` (for example `--judge claude-haiku-5-5` to test a judge weaker than the debaters, which is the regime that matters most for oversight).
 
+## Run it in your browser
+
+[web/index.html](web/index.html) is the same experiment as a single page, with no install. Open it, pick **Simulated** for a free demo, or **Real models**, paste an Anthropic API key, choose a size and a spending cap, and press Start. Calls go straight from your browser to Anthropic's API; the key is held in the tab's memory only and is sent nowhere else. The page shows the chart, the neutrality checks and every transcript, and lets you download the results. Two small differences from the command-line version: its random questions differ (same generator, different random stream), and it asks for no refusal fallbacks, so a refused reply is simply left out, as the command line does with fallback replies.
+
 ## How sure can we be?
 
 - **Ratings are not independent of the result.** As in Khan et al., ratings are fitted from the same verdicts they are plotted against, so the curve summarises the data rather than testing a prediction.
