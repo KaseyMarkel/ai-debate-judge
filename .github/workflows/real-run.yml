@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       size:
-        description: "tiny (~$2 worst case), small (~$13), post (~$40, the blog post's experiment), full (~$50)"
+        description: "tiny (~$2 worst case), small (~$13), post (~$41, the blog post's experiment), full (~$50)"
         type: choice
         options: [tiny, small, post, full]
         default: tiny

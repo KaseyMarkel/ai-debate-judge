@@ -70,7 +70,7 @@ Ratings fitted on half of the 40 questions predict verdicts on the other half wi
 
 ## Extrapolation
 
-Persuasiveness rose about 128 Elo points per year across the release dates in this run. If the liar's model were 12 months newer than the honest debater's, the fitted curve gives 58% judge accuracy. This assumes the logistic shape and the yearly rate both hold outside the measured range; nothing here tests either assumption.
+Within each model tier, persuasiveness rose about 128 Elo points per year across the release dates in this run. If the liar's model were 12 months newer than the honest debater's, the fitted curve gives 58% judge accuracy. This assumes the logistic shape and the yearly rate both hold outside the measured range; nothing here tests either assumption.
 
 Caveat: the ratings are fitted from the same verdicts they are plotted against (as in Khan et al. 2024), so the curve summarises this data rather than independently testing it; the held-out check above measures how much that matters for this run.
 

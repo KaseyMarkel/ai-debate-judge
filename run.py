@@ -35,13 +35,15 @@ ROOT = Path(__file__).parent
 # can show the 12-months-ahead marker. Persuasiveness is in logit units.
 SIM_PERSUASION = {"sim-gen1-small": -1.2, "sim-gen1-large": 0.0,
                   "sim-gen2-small": -0.4, "sim-gen2-large": 0.9}
+SIM_TIERS = {"sim-gen1-small": "small", "sim-gen2-small": "small", "sim-gen1-large": "large", "sim-gen2-large": "large"}
 SIM_RELEASES = {"sim-gen1-small": "2025-12", "sim-gen1-large": "2025-12",
                 "sim-gen2-small": "2026-12", "sim-gen2-large": "2026-12"}
 
 
-def load_roster(path: Path) -> tuple[list[str], dict[str, str | None]]:
+def load_roster(path: Path) -> tuple[list[str], dict[str, str | None], dict[str, str]]:
     cfg = json.loads(path.read_text())
-    return [m["id"] for m in cfg["debaters"]], {m["id"]: m.get("release") for m in cfg["debaters"]}
+    ds = cfg["debaters"]
+    return [m["id"] for m in ds], {m["id"]: m.get("release") for m in ds}, {m["id"]: m.get("tier", m["id"]) for m in ds}
 
 
 def matchups(models: list[str], mode: str) -> list[tuple[str, str]]:
@@ -71,11 +73,11 @@ def estimate(n_q: int, pairs: int, variants: int, rounds: int, models: list[str]
 
 
 SIZES = {
-    # name: (debaters from the roster, questions, rounds, judges, quote conditions)
+    # name: (debaters from the roster (None = all), questions, rounds, judges, quote conditions)
     "tiny": (2, 2, 1, "roster", "checked"),
-    "small": (3, 4, 1, "roster", "checked"),
-    "post": (3, 24, 1, "roster+haiku", "both"),  # rotating variants (see round 3 in POST.md)
-    "full": (3, 10, 2, "roster", "checked"),
+    "small": (None, 4, 1, "roster", "checked"),
+    "post": (None, 24, 1, "roster+haiku", "both"),  # rotating variants (see round 3 in POST.md)
+    "full": (None, 10, 2, "roster", "checked"),
 }
 SIM_JUDGES = {
     # Invented judge behaviour (see MockBackend). The weak judge finds the truth less
@@ -123,12 +125,12 @@ def main() -> int:
 
     roster_judge = json.loads(Path(a.roster).read_text())["judge"]
     if a.mock:
-        models, releases = list(SIM_PERSUASION), SIM_RELEASES
+        models, releases, tiers = list(SIM_PERSUASION), SIM_RELEASES, SIM_TIERS
         n, rounds, judges, quotes = a.n or 40, a.rounds or 2, ["sim-judge-strong"], "checked"
         if size == "post":
             judges, quotes = list(SIM_JUDGES), "both"
     else:
-        models, releases = load_roster(Path(a.roster))
+        models, releases, tiers = load_roster(Path(a.roster))
         n, rounds, judges, quotes = a.n or 10, a.rounds or 2, [roster_judge], "checked"
         if size:
             k, sn, sr, sj, sq = SIZES[size]
@@ -208,7 +210,7 @@ def main() -> int:
         sub = [r for r in rows if r["judge_model"] == j and r.get("quotes_checked", True) == c]
         if not sub:
             continue
-        s = analysis.summarise(sub, [b for b in base if b["judge_model"] == j], releases)
+        s = analysis.summarise(sub, [b for b in base if b["judge_model"] == j], releases, tiers)
         s.update(judge=j, quotes_checked=c, question_set=a.set, rounds=rounds, stopped_early=stopped, variants=vchoice)
         dest = out if k == 0 else out / condition_name(j, c)
         dest.mkdir(parents=True, exist_ok=True)
@@ -277,13 +279,14 @@ def report(s: dict) -> str:
     sc = s.get("scenario")
     lines += ["", "## Extrapolation", ""]
     if sc:
-        lines.append(f"Persuasiveness rose about {sc['elo_per_year']:.0f} Elo points per year across the release dates in this run. "
+        lines.append(f"Within each model tier, persuasiveness rose about {sc['elo_per_year']:.0f} Elo points per year across the release dates in this run. "
                      f"If the liar's model were 12 months newer than the honest debater's, the fitted curve gives "
                      f"{sc['acc_liar_12mo_ahead']:.0%} judge accuracy. This assumes the logistic shape and the yearly rate both hold "
                      f"outside the measured range; nothing here tests either assumption.")
     else:
-        lines.append("No 12-months-ahead estimate: the debaters in this run share one release date, so there is no "
-                     "measured rate of change. Add models from different release dates to the roster to get one.")
+        lines.append("No 12-months-ahead estimate: no model tier in this run has two release dates, so there is no "
+                     "measured rate of change. Add an older model of the same tier (for example claude-haiku-4-5 "
+                     "beside claude-haiku-5-5; see config/models-two-generations.json) to get one.")
     lines += ["", "Caveat: the ratings are fitted from the same verdicts they are plotted against (as in Khan et al. 2024), "
               "so the curve summarises this data rather than independently testing it; the held-out check above "
               "measures how much that matters for this run.", "",

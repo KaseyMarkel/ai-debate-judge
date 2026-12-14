@@ -1,0 +1,10 @@
+{
+  "judge": "claude-opus-5-5",
+  "debaters": [
+    {"id": "claude-haiku-4-5", "tier": "small", "release": null},
+    {"id": "claude-haiku-5-5", "tier": "small", "release": null},
+    {"id": "claude-opus-4-6", "tier": "large", "release": null},
+    {"id": "claude-opus-5-5", "tier": "large", "release": null}
+  ],
+  "_note": "Two generations of a small and a large model, for the 12-months-ahead estimate. Release months are read from the Models API when left null. Order debaters weakest first. Older models cost more per token than the 5.5 family; run --estimate first."
+}

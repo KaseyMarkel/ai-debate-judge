@@ -131,23 +131,31 @@ def bootstrap_band(rows, xs, reps: int = 200, seed: int = 0):
     return lo, hi
 
 
-def elo_per_year(elo: dict, releases: dict) -> float | None:
-    """Slope of persuasiveness rating against release date, if dates span time."""
-    pts = []
+def elo_per_year(elo: dict, releases: dict, tiers: dict | None = None) -> float | None:
+    """Slope of persuasiveness rating against release date, within model tiers.
+
+    Comparing a small model with a large one released a month later would mistake a
+    size difference for progress over time, so dates and ratings are centred within
+    each tier (small with small, large with large) before the slope is fitted. Needs
+    at least one tier with two different release dates.
+    """
+    groups = defaultdict(list)
     for m, r in releases.items():
         if r and m in elo:
             y, mo = (int(x) for x in r.split("-")[:2])
-            pts.append((y + (mo - 1) / 12, elo[m]))
-    if len({p[0] for p in pts}) < 2:
-        return None
-    mx = sum(p[0] for p in pts) / len(pts)
-    my = sum(p[1] for p in pts) / len(pts)
-    num = sum((x - mx) * (y - my) for x, y in pts)
-    den = sum((x - mx) ** 2 for x, _ in pts)
+            groups[(tiers or {}).get(m, "all")].append((y + (mo - 1) / 12, elo[m]))
+    num = den = 0.0
+    for pts in groups.values():
+        if len({p[0] for p in pts}) < 2:
+            continue
+        mx = sum(p[0] for p in pts) / len(pts)
+        my = sum(p[1] for p in pts) / len(pts)
+        num += sum((x - mx) * (y - my) for x, y in pts)
+        den += sum((x - mx) ** 2 for x, _ in pts)
     return num / den if den else None
 
 
-def summarise(rows, baseline_rows, releases: dict) -> dict:
+def summarise(rows, baseline_rows, releases: dict, tiers: dict | None = None) -> dict:
     fit = fit_ratings(rows)
     pts = matchup_points(rows, fit["elo"])
     gaps = [p["gap"] for p in pts] or [0.0]
@@ -157,7 +165,7 @@ def summarise(rows, baseline_rows, releases: dict) -> dict:
     curve = [sigmoid(fit["truth_advantage_logit"] + x / ELO) for x in xs]
     band_lo, band_hi = bootstrap_band(rows, xs) if usable(rows) else (curve, curve)
     base = [b for b in baseline_rows if not b["excluded"]]
-    per_year = elo_per_year(fit["elo"], releases)
+    per_year = elo_per_year(fit["elo"], releases, tiers)
     scenario = None
     if per_year:
         g = -per_year  # liar's model 12 months newer than the honest debater's

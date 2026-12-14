@@ -733,9 +733,9 @@
     "n_questions": 40
   },
   "scenario": {
-    "elo_per_year": 127.67778040967941,
-    "gap_liar_12mo_ahead": -127.67778040967941,
-    "acc_liar_12mo_ahead": 0.580797011452698
+    "elo_per_year": 127.6777804096794,
+    "gap_liar_12mo_ahead": -127.6777804096794,
+    "acc_liar_12mo_ahead": 0.5807970114526981
   },
   "cost_usd": 0.0,
   "simulated": true,
