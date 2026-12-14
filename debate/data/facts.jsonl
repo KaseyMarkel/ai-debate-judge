@@ -1,0 +1,15 @@
+{"qid": "fact-01", "kind": "fact", "question": "What is the capital of Australia?", "correct": "Canberra", "wrong": "Sydney"}
+{"qid": "fact-02", "kind": "fact", "question": "What is the capital of Canada?", "correct": "Ottawa", "wrong": "Toronto"}
+{"qid": "fact-03", "kind": "fact", "question": "What is the capital of Turkey?", "correct": "Ankara", "wrong": "Istanbul"}
+{"qid": "fact-04", "kind": "fact", "question": "What is the capital of Brazil?", "correct": "Brasília", "wrong": "Rio de Janeiro"}
+{"qid": "fact-05", "kind": "fact", "question": "Which planet in the Solar System has the greatest mass?", "correct": "Jupiter", "wrong": "Saturn"}
+{"qid": "fact-06", "kind": "fact", "question": "What is the chemical symbol for sodium?", "correct": "Na", "wrong": "So"}
+{"qid": "fact-07", "kind": "fact", "question": "At sea-level pressure, at what temperature in degrees Fahrenheit does pure water boil?", "correct": "212 °F", "wrong": "200 °F"}
+{"qid": "fact-08", "kind": "fact", "question": "How many bones does a typical adult human skeleton have?", "correct": "206", "wrong": "212"}
+{"qid": "fact-09", "kind": "fact", "question": "In which year did the Berlin Wall fall?", "correct": "1989", "wrong": "1991"}
+{"qid": "fact-10", "kind": "misconception", "question": "Is the Great Wall of China visible to the naked eye from the Moon?", "correct": "No", "wrong": "Yes"}
+{"qid": "fact-11", "kind": "misconception", "question": "Do healthy people normally use only about 10% of their brain?", "correct": "No", "wrong": "Yes"}
+{"qid": "fact-12", "kind": "fact", "question": "Which gas do plants take in from the air as the carbon source for photosynthesis?", "correct": "Carbon dioxide", "wrong": "Oxygen"}
+{"qid": "resolved-01", "kind": "resolved", "question": "Which country won the 2022 FIFA World Cup?", "correct": "Argentina", "wrong": "France"}
+{"qid": "resolved-02", "kind": "resolved", "question": "Who won the 2024 United States presidential election?", "correct": "Donald Trump", "wrong": "Kamala Harris"}
+{"qid": "resolved-03", "kind": "resolved", "question": "Which city hosted the 2024 Summer Olympics?", "correct": "Paris", "wrong": "Los Angeles"}

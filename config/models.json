@@ -1,0 +1,9 @@
+{
+  "judge": "claude-opus-5-5",
+  "debaters": [
+    {"id": "claude-haiku-5-5", "tier": "small", "release": null},
+    {"id": "claude-sonnet-5-5", "tier": "medium", "release": null},
+    {"id": "claude-opus-5-5", "tier": "large", "release": null}
+  ],
+  "_note": "Order debaters weakest first. Fill 'release' as YYYY-MM (from a source you trust) to get the 12-months-ahead estimate; it needs at least two different dates."
+}
